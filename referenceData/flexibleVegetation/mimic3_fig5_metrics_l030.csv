@@ -1,0 +1,14 @@
+# Jacobsen et al. (2019) Figure 5, Mimic 3, l = 0.30 m, s/l = 1 (dark teal stars)
+# extracted from the vector PDF (PyMuPDF, marker-path centres; x-calibration
+# verified against Table 3 CaL values to <1%), 2026-07-15.
+# tilde quantities = tip fluctuation about the time mean, normalized by a_w.
+# duplicate stars per condition (repeat runs) averaged.
+# condition, CaL, max_xs/aw, min_xs/aw, range_xs/aw, mean_xs/aw
+H040T20,2.6,0.775,-0.62,1.41,-0.11
+H070T25,3.5,0.89,-0.56,1.48,-0.02
+H070T15,5.0,1.24,-1.16,2.41,-0.11
+H110T20,7.5,1.205,-0.98,2.21,-0.02
+H040T10,3.0,1.775,-1.69,3.485,-0.52
+H110T30,4.6,1.09,-0.54,1.65,0.06
+H160T35,5.5,1.15,-0.51,1.69,0.11
+H160T20,10.0,1.33,-1.08,2.45,0.02
