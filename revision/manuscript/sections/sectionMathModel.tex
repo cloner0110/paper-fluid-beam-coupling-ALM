@@ -1,0 +1,107 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Mathematical model}
+\label{sec:mathmodel}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\noindent
+The coupled problem consists of a slender flexible structure, represented by a geometrically exact beam, embedded inside an incompressible flow domain. The beam exchanges momentum with the flow through a distributed volumetric source, and the Eulerian fluid mesh remains stationary throughout. Boldface symbols denote vector or, where stated, second-order tensor quantities.\revlabel{r1c2}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Fluid subsystem}
+\label{sec:fluidSubsystem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection[Governing equations]{\rev{Governing equations}}
+\label{sec:fluidGoverning}\revlabel{r5c2}
+The fluid is modelled as an incompressible Newtonian flow governed by
+\begin{equation}
+\nabla \cdot \mathbf{U} = 0,
+\label{eq:continuity}
+\end{equation}
+\begin{equation}
+\frac{\partial (\rho \mathbf{U})}{\partial t}
++ \nabla \cdot (\rho \mathbf{U}\mathbf{U})
+= -\nabla p
++ \nabla \cdot \left[ \mu \left(\nabla \mathbf{U} + \nabla \mathbf{U}^{T}\right)\right]
++ \rho \mathbf{g}
++ \mathbf{S}_{m},
+\label{eq:momentum}
+\end{equation}
+where $\mathbf{U}$ is the velocity, $\rho$ the density, $\mu$ the dynamic viscosity, $p$ the pressure, and $\mathbf{g}$ the gravitational acceleration. The term $\mathbf{S}_{m}$ is the volumetric momentum source through which the beam acts on the flow, derived in Section~\ref{sec:almProjection}. The pressure--velocity coupling is handled by the PIMPLE algorithm, which combines PISO \citep{issa_solution_1986} with the outer iterations of SIMPLE \citep{patankar_calculation_1972}. The source $\mathbf{S}_{m}$ is updated once per time step rather than at every outer iteration, as set out in Section~\ref{sec:almParallelSearch}.
+
+\noindent
+\revlabel{r3c8b}\rev{The coupling operators do not involve the phase fraction, so the same implementation serves one and two fluid phases.} The channel-flow benchmarks of Sections~\ref{sec:beamtunnel} and~\ref{sec:leaflet} are single-phase and the wave-flume validation of Section~\ref{sec:flexveg} is two-phase. For the two-phase case a volume-of-fluid formulation transports a phase fraction $\alpha$ to distinguish the two immiscible fluids, the system is treated as a single mixture with phase-averaged properties $\rho = \alpha \rho_1 + (1-\alpha)\rho_2$ and $\mu = \alpha \mu_1 + (1-\alpha)\mu_2$, \revlabel{r1c3a}\rev{where the subscripts $1$ and $2$ denote the two fluids, here water and air,} and the phase fraction is advanced by
+\begin{equation}
+\frac{\partial \alpha}{\partial t}
++ \nabla \cdot (\mathbf{U}\alpha)
++ \nabla \cdot \left(\mathbf{U}_{c}\,\alpha(1-\alpha)\right) = 0,
+\label{eq:alphaTransportCompressed}
+\end{equation}
+in which the third term is the interface-compression flux that counteracts numerical smearing, with \revlabel{r4c10}\rev{$\mathbf{U}_{c}$} a compression velocity active only near the interface. Boundedness of $\alpha$ is enforced by the MULES limiter \revlabel{r3c15b}\rev{of \citet{weller_new_2008}, in the form extended by \citet{damian_extended_2014}}, and the momentum equation is solved for the modified pressure $p_{\mathrm{rgh}} = p - \rho\,\mathbf{g}\cdot\mathbf{x}$, \rev{with $\mathbf{x}$ the position vector,} from which the hydrostatic contribution has been removed. \rev{Because the line force uses a single prescribed fluid density and the projection is not weighted by the phase fraction, a kernel that straddled the interface would deposit part of the reaction in the lighter fluid. That situation calls for a density-weighted projection and is not examined here, because the stem of Section~\ref{sec:flexveg} is submerged throughout.}
+
+\subsubsection{Regular wave theories, generation, and absorption}
+\label{sec:theory_waves}
+The free-surface case of Section~\ref{sec:flexveg} is driven by regular waves prescribed at an inlet boundary. Progressive waves of permanent form on a finite depth $d$ are described by the Stokes expansion, a perturbation series in the steepness $ka$ with $k = 2\pi/\lambda$ the wavenumber\rev{, $\lambda$ the wavelength,} and $a = H/2$ the amplitude of a wave of height $H$, whose frequency $\omega = 2\pi/T$\rev{, with $T$ the wave period,} follows from $\omega^2 = g k \tanh kd$ \citep{dean_water_1991}\rev{, where $g$ is the magnitude of $\mathbf{g}$}. The adequacy of a given order is judged by the steepness together with the Ursell number \rev{$\mathcal{U} = H\lambda^2/d^3$}, second-order theory being adequate for $\mathcal{U} \lesssim 10$ \citep{dean_water_1991}, so where the simulated conditions approach $\mathcal{U} \approx 20$ the fifth-order theory of \citet{fenton_fifth_1985} is used instead. The second harmonic of the expansion sharpens the crests, flattens the troughs, and makes the crest-phase velocity larger but shorter in duration than the trough-phase velocity\rev{, an asymmetry that} a quadratic drag force rectifies into a net forcing asymmetry over the cycle.
+
+\noindent
+The chosen theory is imposed at the inlet as time-dependent boundary values of velocity and phase fraction, ramped smoothly from rest, combined with active absorption that cancels waves reflected toward the inlet \citep{higuera_realistic_2013}. At the outlet, a shallow-water absorption condition removes the outgoing wave using the linear long-wave celerity $\sqrt{gd}$. Because that celerity is exact only in the long-wave limit, the outlet absorption degrades as the relative depth $kd$ approaches unity, which is relevant to one of the validation conditions of Section~\ref{sec:flexveg}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Beam subsystem}
+\label{sec:beamSection}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\noindent
+The structure is modelled as a one-dimensional \emph{Simo--Reissner} beam whose centreline can undergo arbitrarily large three-dimensional translations and rotations. A \emph{total Lagrangian} description is adopted, in which every kinematic quantity is referred to the fixed reference configuration through the arc-length coordinate $s \in [0,L]$\revlabel{r1c3b}\rev{, with $L$ the undeformed length of the beam}. The initial stress-free centreline is $\mathbf{r}_0(s)$ and the current deformed centreline is $\mathbf{r}(s,t) = \mathbf{r}_0(s) + \mathbf{w}(s,t)$, \rev{with $\mathbf{w}$ the displacement of the centreline and $t$ the time,} and the orientation of the cross-section at each $s$ is represented by a rotation tensor $\boldsymbol{\Lambda}(s,t) \in SO(3)$. Finite rotations are parameterised through the exponential map $\boldsymbol{\Lambda}(\boldsymbol{\psi}) = \exp(\widehat{\boldsymbol{\psi}})$, with \rev{$\boldsymbol{\psi}$ the rotation vector and} $\widehat{(\cdot)}$ the skew-symmetric matrix representing the cross product, and the Newton iteration updates them multiplicatively so that every iterate stays exactly on $SO(3)$ \revlabel{r3c15c}\rev{\citep{cardona_beam_1988,ibrahimbegovic_computational_1995,crisfield_objectivity_1999}}.
+
+\noindent
+The strain measures are the co-rotated translational strain $\boldsymbol{\Gamma} = \boldsymbol{\Lambda}^T \mathbf{r}' - \boldsymbol{\Lambda}_0^T \mathbf{r}_0'$, whose components are axial extension and shear, and the curvature $\mathbf{K}$, whose components are torsion and bending, with $(\cdot)' = \partial(\cdot)/\partial s$ and $\boldsymbol{\Lambda}_0(s)$ the rotation tensor of the initial configuration. Both are objective. A hyperelastic model quadratic in the strain measures gives the material \rev{force and moment} resultants $\mathbf{N} = \mathbf{C}_N \boldsymbol{\Gamma}$ and $\mathbf{M} = \mathbf{C}_M \mathbf{K}$, with the diagonal stiffness matrices $\mathbf{C}_N = \mathrm{diag}(EA,\,GA_2,\,GA_3)$ and $\mathbf{C}_M = \mathrm{diag}(GJ,\,EI_2,\,EI_3)$ appropriate for the bi-symmetric cross-sections used in every case reported here, \revlabel{r1c3c}\rev{where $E$ and $G$ are the Young's and shear moduli, $A$ the cross-sectional area, $A_2$ and $A_3$ the effective shear areas, $J$ the torsion constant, and $I_2$ and $I_3$ the second moments of area about the two principal axes of the cross-section,} and the spatial resultants \rev{are} $\mathbf{n} = \boldsymbol{\Lambda}\mathbf{N}$ and $\mathbf{m} = \boldsymbol{\Lambda}\mathbf{M}$. The kinematics, the strain measures, and the linearisation of the resultants are set out in full by \citet{bali_cell-centered_2022,bali_finite_2024}.
+
+\noindent
+The balance of linear and angular momentum along the centreline reads
+\begin{equation}
+\mathbf{n}' + \mathbf{f} \;=\; \rho_{b}A\,\ddot{\mathbf{w}},
+\label{eq:ForceBalanceDynamic}
+\end{equation}
+\begin{equation}
+\mathbf{m}' + \mathbf{r}'\times\mathbf{n} + \mathbf{t} \;=\;
+\boldsymbol{\Lambda}\,\bigl(\mathbf{I}_{\rho}\,\dot{\boldsymbol{\Omega}}
+\;+\; \boldsymbol{\Omega}\times\bigl(\mathbf{I}_{\rho}\,\boldsymbol{\Omega}\bigr)\bigr),
+\label{eq:MomentBalanceDynamic}
+\end{equation}
+where $\mathbf{f}$ and $\mathbf{t}$ are the external distributed force and torque per unit length, $\rho_{b}A$ is the mass per unit reference length\rev{, with $\rho_{b}$ the density of the beam material}, $\ddot{\mathbf{w}}$ the translational acceleration of the centreline\rev{, an overdot denoting differentiation with respect to time}, $\boldsymbol{\Omega}$ the material angular velocity defined through $\widehat{\boldsymbol{\Omega}} = \boldsymbol{\Lambda}^{T}\dot{\boldsymbol{\Lambda}}$, and $\mathbf{I}_{\rho} = \rho_{b}\,\mathrm{diag}\left(J,\;I_{2},\;I_{3}\right)$ the material rotary-inertia tensor. The right-hand side of Eq.~\eqref{eq:MomentBalanceDynamic} contains the rotary-inertia and the gyroscopic term. \revlabel{r3c17}\rev{The distributed torque $\mathbf{t}$ is zero in every case reported here, because the hydrodynamic load is applied as a force at the centreline.} Setting the right-hand sides to zero recovers the quasi-static form used for the static benchmark of \rev{Appendix}~\ref{sec:cantilever}. No physical structural damping is added in any simulation reported here, and the hydrodynamic drag provides the physical damping of the coupled response.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Hydrodynamic closure on the beam}
+\label{sec:beamExternalLoading}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\noindent
+The distributed external force per unit length in Eq.~\eqref{eq:ForceBalanceDynamic} comprises a hydrodynamic drag force and a net buoyancy force, $\mathbf{f} = \mathbf{f}_{d} + \mathbf{f}_{b}$. The drag follows the quasi-steady Morison formulation \citep{morison_force_1950}, split into tangential and normal components relative to the local beam tangent,
+\begin{equation}
+\mathbf{f}_{d} \;=\; \tfrac{1}{2}\,\rho_{f}\,d\,
+\lVert\mathbf{V}_{r}\rVert\,
+\bigl(C_{dt}\,\mathbf{V}_{r,t}
+\;+\; C_{dn}\,\mathbf{V}_{r,n}\bigr),
+\label{eq:fext_drag}
+\end{equation}
+where $\rho_{f}$ is the fluid density, $d$ the cross-section drag reference length, $C_{dt}$ and $C_{dn}$ the tangential and normal drag coefficients, and \revlabel{r3c8}\rev{$\mathbf{V}_{r}$ the velocity of the surrounding fluid relative to the beam, with tangential and normal projections $\mathbf{V}_{r,t}$ and $\mathbf{V}_{r,n}$. With that definition $\mathbf{f}_{d}$ is the force exerted by the fluid on the beam and acts along the relative velocity. Both components carry the magnitude of the full relative velocity, as implemented and as written in discrete form in Eq.~\eqref{eq:almLineForce}. For a member inclined at an angle $\theta$ to the relative flow, the normal force therefore varies as $\sin\theta$ rather than as the $\sin^{2}\theta$ of the cross-flow principle. The two coincide for a flow normal to the member. The density $\rho_{f}$ is a prescribed constant, that of water in the two-phase case.} That surrounding velocity is the upstream-sampled velocity provided by the operator of Section~\ref{sec:almCouplingTheory}, and the discrete form of the line force is given in Section~\ref{sec:almLineForce}. \revlabel{r5c17}\rev{The two coefficients are prescribed independently of each other and of the angle between the flow and the beam. Coefficients that depend jointly on that angle, as in the yarn model of \citet{bral_actuator_2025}, would enter through the same expression and would become necessary for members strongly inclined to the flow. The cases reported here use a normal coefficient obtained for the configuration at hand and a tangential coefficient small enough for the tangential term to contribute little to the modelled load. A joint dependence would therefore not alter the results reported.} \revlabel{r4c3}\rev{Both coefficients are also constants, whereas at Reynolds numbers of order one and below the drag varies almost linearly with the velocity. A constant coefficient on a quadratic law is therefore correct at the calibration velocity only. It underestimates the load at lower velocities and distorts both the distribution of the load along a member in a sheared flow and its variation over an oscillatory cycle. A coefficient evaluated from the local sampled velocity, or a linear resistance law, is the appropriate form in that regime, and would remove the need to recalibrate whenever the Reynolds number changes. The two channel benchmarks lie in that regime and carry this limitation, which is quantified for the leaflet in Section~\ref{sec:leaflet_results}. The tangential coefficient of $0.01$ used throughout is likewise a value for high Reynolds numbers, whereas at Reynolds numbers of order one the tangential resistance of a slender body is about half its normal resistance, so the tangential load is underestimated in the channel benchmarks wherever the member is strongly inclined to the flow. A single normal coefficient further assumes that the section presents the same width to the flow from every normal direction, which holds for the planar motions reported here and not for a flat strip moving out of its plane or twisting.} The net effect of gravity and buoyancy on a submerged segment is
+\begin{equation}
+\mathbf{f}_{b} \;=\; \left(\rho_{b}-\rho_{f}\right)A\,\mathbf{g}.
+\label{eq:fext_buoyancy}
+\end{equation}
+\revlabel{r3c17b}\rev{The same constant density $\rho_{f}$ is used along the whole member, so the expression holds for a fully submerged member, as in every case reported here. It does not cover a member crossing the free surface, because the buoyancy of such a member depends on the local phase.}
+
+\noindent
+When a beam accelerates through the surrounding fluid, the displaced fluid exerts an additional inertial reaction, which the classical Morison formulation represents as
+\begin{equation}
+\mathbf{f}_{a} \;=\; \rho_{f}\,A\,\bigl(
+C_{Mt}\,\mathbf{a}_{r,t}
+\;+\; C_{Mn}\,\mathbf{a}_{r,n}
+\;+\; \mathbf{a}_{f}\bigr),
+\label{eq:fext_addedmass}
+\end{equation}
+with \revlabel{r1c3d}\rev{$\mathbf{a}_{r} = \mathbf{a}_{f} - \mathbf{a}_{b}$ the acceleration of the undisturbed fluid, $\mathbf{a}_{f}$, relative to that of the beam, $\mathbf{a}_{b}$, taken in the same sense as the relative velocity of Eq.~\eqref{eq:fext_drag}, $\mathbf{a}_{r,t}$ and $\mathbf{a}_{r,n}$ its tangential and normal components,} $C_{Mt}$ and $C_{Mn}$ the added-mass coefficients, and the third term the Froude--Krylov contribution carried by the undisturbed fluid acceleration. Equation~\eqref{eq:fext_addedmass} is not evaluated, so $C_{Mt} = C_{Mn} = 0$ throughout and the closure is quasi-steady and drag-only.
+
+\noindent
+Equations~\eqref{eq:fext_drag} and~\eqref{eq:fext_buoyancy} are therefore a modelling approximation of the hydrodynamic load rather than an exact expression for it, since a body-fitted calculation obtains the force by integrating the resolved pressure and viscous traction over the wetted surface and so carries the added-mass and history contributions that this closure omits. That omission is a deliberate scope decision\revlabel{r5c3}\rev{, which restricts the closure to drag-dominated conditions in which the structure responds quasi-statically. The inertia force of Eq.~\eqref{eq:fext_addedmass} relative to the drag of Eq.~\eqref{eq:fext_drag} is inversely proportional to the Keulegan--Carpenter number, so that number has to be large. For a flexible blade in waves, the added mass does not enter the dynamics of the response while $CaL/KC$ remains below about $0.2$ \citep{leclercq_reconfiguration_2018}. The wave-flume cases of Section~\ref{sec:flexveg} have Keulegan--Carpenter numbers of $19$ to $55$ and are selected to satisfy the second criterion, with one case placed just beyond it to test the boundary. The size of the omission}, together with the range of conditions in which the approximation remains acceptable, is quantified against benchmark and experimental data in Sections~\ref{sec:leaflet} and~\ref{sec:flexveg} rather than assumed.

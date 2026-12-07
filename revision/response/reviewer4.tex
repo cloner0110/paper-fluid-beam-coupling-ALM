@@ -1,0 +1,143 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\reviewer{4}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rgeneral{The work is carefully done and candid about its limits. The force-conserving projection, the parallel implementation, the open-source release and the choice of the flume experiment are clear strengths. My main concerns are: (a) the fluid-physics content is limited for this journal; (b) the channel benchmarks discriminate weakly, because of calibrated operator settings and a drag law ill-suited to low Reynolds number; and (c) the central conclusion about fluid inertia is not supported by the evidence and partly contradicts the authors' own results. The manuscript (55 pages) is also much longer than needed; the same caveats recur in nearly every section.}
+
+\begin{reply}
+We sincerely thank the reviewer for this careful and constructive report. On the three main concerns, we have added a physical analysis of the leaflet and wave-flume responses from the data we hold, we have stated the limits of the channel benchmarks and of the drag law plainly, and we have withdrawn the conclusion about fluid inertia, which is now a bounded hypothesis. Several points coincide with those of Reviewer 3, and we refer to those replies where they do. The seven major comments are numbered 1 to 7 below and the nine minor comments 8 to 16.
+\end{reply}
+
+\rcomment{\textbf{M1. Scope and novelty.} The paper is mainly a numerical-method and software contribution. To fit Physics of Fluids, the physical analysis should be strengthened, e.g. a scaling analysis of the stem response against $CaL$ and $CaL/KC$, a quantitative account of how the momentum sink alters the local wave kinematics, or an unsteady closure. The novelty relative to Bral et al.\ and Schmitt \& Robinson should also be stated precisely, and its practical value shown (e.g. what goes wrong without the force normalisation).}
+
+\begin{reply}
+Thank you. We have strengthened the physical content in four places, using the data already computed.
+
+A scaling paragraph sets the response of the stem against $CaL$ and $CaL/KC$ for the four wave conditions (\pg{r4c1}). The measured and the simulated tip ranges both lie on the branch where the response approaches its limit and no longer grows in proportion to $CaL$, and $CaL/KC$ orders the response only beyond the quasi-static limit. The effect of the momentum sink on the wave kinematics is now quantified, and it is negligible for this isolated stem. The sampled velocity and the velocity at the stem are each unchanged across three drag coefficients, so the load is effectively one-way (\pg{r5c16}, \pg{r3c5}). For the leaflet, a new analysis shows that the reference amplitude follows the excursion of the fluid, at 1.06 to 1.37 times it, whereas the model responds to the velocity amplitude, which explains the errors of opposite sign at the two Strouhal numbers (\pg{r4c4}). The unsteady rigid-plate data give an inertia coefficient of 5.4 and show that a linear drag law fits better than a quadratic one (\pg{r4c4b}). We have not added an unsteady closure in this revision.
+
+The novelty is stated in the Introduction as described in our reply to comment 12 of Reviewer 3 (\pg{r3c12}). The practical value of the normalisation is now shown with numbers. In the two one-cell-thick benchmarks an unnormalised kernel would deliver only 36\% and 20\% of the load to the fluid (\pg{r4c1b}).
+\end{reply}
+
+\rcomment{\textbf{M2. Calibration of $C_{dn}$ and the role of $(\varepsilon, r_s)$ (Sections 5.2--5.4, 6.2--6.3).} In Section 5.2 the reference velocity used to normalise the body-fitted drag is not stated, and the consistency check of Section 6.3 is not applied. Since the sampled velocity depends strongly on $r_s$, $C_{dn}$ is not independent of the operator settings. A consistent calibration would match a rigid actuator line to the body-fitted force at the chosen $r_s$. Please (i) give a priori dimensionless rules for $\varepsilon$ and $\ell_s$ and apply them in the same way in all cases; (ii) test whether the $\varepsilon$-sensitivity vanishes when $\varepsilon$ and $\Delta x$ are refined together; and (iii) list all five reference values in Table 2 instead of a band built from three.}
+
+\begin{reply}
+Thank you. The reference velocity is the peak inlet velocity, which is now stated together with the mesh and the residuals of the calibration (\pg{r3c4}). We agree that the coefficient is not independent of the sampling distance and that matching a rigid actuator line to the body-fitted force would be the consistent calibration. We could not run it in this revision, and the text now says so and states that the consistency check was made for the leaflet only.
+
+(i) The settings of the three cases are listed in dimensionless form in \loc{Table~\mref{tab:operator_settings}} (\pgl{tab:operator_settings}), as also requested by Reviewer 3 (comment 6). The kernel width follows one rule. The sampling distance does not, and the text says so.
+
+(ii) We did not run the joint refinement, but two stored studies answer the question. With the kernel width fixed and $\varepsilon/\Delta x$ varied from 0.28 to 4.5, the tip displacement changes by 1.3\%. With the mesh fixed and the width varied, it changes by 20\%. The sensitivity is therefore to the physical width of the kernel and would not vanish under joint refinement (\pg{r4c2}).
+
+(iii) We have added the steady value of the original study, 5.2 mm, to the manuscript (\pg{r3c22b}), as also requested by Reviewer 3 (comment 22). The present result of 5.73 mm lies about 10\% above it. The other four values were read from the published curves and are reported through the band and the statement that two of them lie below it.
+\end{reply}
+
+\rcomment{\textbf{M3. Drag law at low Reynolds number (Sections 5--6).} With $\mathrm{Re}_a \approx 0.6$ and $\mathrm{Re}_t \approx 0.02$--$0.2$, drag is close to linear in velocity. A quadratic law with a coefficient fixed at peak velocity under-predicts drag for most of the cycle. A local coefficient $C_{dn}(\mathrm{Re}_s)$ evaluated from the sampled velocity, or a linear resistance law, is a simple fix. Likewise, $C_{dt} = 0.01$ is a high-Re value; at Re = $O(0.1$--$1)$ tangential resistance is about half the normal resistance. The argument that $C_{dt}$ matters little fails in Section 5, where the tip deflects by about 70\% of the beam length.}
+
+\begin{reply}
+Thank you. We agree on both points, and our rigid-plate data support the first, as noted under comment 1. The closure section now states that a constant coefficient on a quadratic law is correct at the calibration velocity only and that a coefficient evaluated from the sampled velocity, or a linear law, is the appropriate form at these Reynolds numbers (\pg{r4c3}). The statement that $C_{dt}$ matters little has been withdrawn for the channel benchmark, with the reviewer's reasoning (\pg{r3c22}). Neither change was implemented in this revision, and the limitation is named in the conclusions (\pg{r4c3b}).
+\end{reply}
+
+\rcomment{\textbf{M4. Leaflet benchmark (Section 6.5).} (i) Case C2 is over-predicted by about 29\%, so the claim that the method is verified at St = 1 is not supported. (ii) The simulated amplitude stays at about 2.2--2.5 mm in all four cases while the reference spans 1.7--4.5 mm; please discuss what controls this insensitivity. (iii) A rough estimate puts the leaflet's added mass at about ten times its structural mass, lowering the first natural frequency from about 7 Hz to about 2 Hz. This would predict stronger inertial effects at St = 1 than at St = 0.5, opposite to the authors' explanation. Please report natural frequencies, mass ratios and frequency ratios, and give the inertia coefficient $C_M$ from the unsteady rigid-plate runs. (iv) The traces in Fig.~17 are not centred on zero, and at St = 0.5 only one period follows the start from rest; please show periodic convergence and report the time shifts applied by the cross-correlation alignment.}
+
+\begin{reply}
+Thank you. The reviewer is right on all four points.
+
+(i) The claim has been withdrawn. The errors, $+7\%$, $+29\%$, $-32\%$ and $-42\%$, are listed in \loc{Table~\mref{tab:leaflet_metrics}} (\pgl{tab:leaflet_metrics}).
+
+(ii) A new paragraph discusses it (\pg{r4c4}). The reference amplitude follows the excursion of the fluid, as expected of a member that blocks 80\% of the channel, whereas the model balances a drag set by the velocity amplitude against the elastic force, a balance in which the period does not appear.
+
+(iii) We confirm the reviewer's estimate. The natural frequency is 6.9 Hz in vacuum. The rigid-plate runs give $C_M = 5.4$, for which the added mass is about 27 times the mass of the leaflet, and 5 times for a unit coefficient, so the frequency in the fluid lies between 1.3 and 2.8 Hz. Inertial effects are therefore stronger at St = 1, and the text now states that the omitted inertia does not explain the deficit at St = 0.5 (\pg{r4c4b}).
+
+(iv) The table gives the peaks, the means and the shifts removed, 0.15 to 0.41 s. The offset at Re = 10 repeats over three periods at C1, so it is a bias of the model. The cases at St = 0.5 hold two periods only, and the text states that their periodic state is not demonstrated (\pg{r4c4d}). We could not extend those runs in this revision.
+\end{reply}
+
+\rcomment{\textbf{M5. Attribution of the wave-flume deficit to fluid inertia (Sections 7.6--7.9).} This central claim is not established. (i) Magnitude: neither the inertia force nor the amplification obviously explains a 15--20\% deficit. (ii) Internal contradiction: the base force is said to match, and the response equals the static deflection under the simulated load. Then the displacement shortfall must come from a different load distribution, a different $EI$, or a looser base-force match than claimed. Please compare distributed loads quantitatively (e.g. root bending moment or load centroid). (iii) Coefficient uncertainty: the fitted forces match the measurements only within 10--20\%, and the two repeat fits differ by 14\%. Please also confirm that the velocity definition in the Jacobsen fit matches what the closure uses. (iv) Reconstruction test: a quasi-static response is guaranteed by construction, and Section 7.8 and Conclusion 6 should be reworded.}
+
+\begin{reply}
+Thank you. We agree, and the claim has been withdrawn. This comment coincides with comments 2 and 9 of Reviewer 3, and the changes are the same.
+
+(i) Inertia is now a hypothesis bounded at 4 to 11\% by a first-mode estimate (\pg{r3c2}).
+
+(ii) The loads are now compared quantitatively, as the reviewer asked, and the comparison is described in our reply to comment 9 of Reviewer 3. Our earlier description of the reference figure was wrong, because its colour scale does not saturate at $\pm20$ mN, and the base shear read from it is about $\pm26$ mN. At $C_{dn} = 4.0$ the simulation recovers about 95\% of that range but only 84\% of the root bending moment, with the load centroid at 0.49 against 0.52 of the stem length. The displacement shortfall therefore comes from a different load distribution, with less load near the tip, which is the first of the three explanations the reviewer listed (\pg{r3c9b}). The phrase about the full nonlinear balance has been deleted.
+
+(iii) The discussion now states that the shortfall lies within the uncertainty of the fitted coefficient (\pg{r3c2}). The fit of Jacobsen et al.\ [18] uses the velocity relative to the stem, as the closure does, and it included an inertia term (\pg{r3c2b}).
+
+(iv) The test is now described as a check of the solver, guaranteed by construction for a model without added mass (\pg{r4c5}), and Conclusion 6 has been reworded (\pg{r3c2c}).
+\end{reply}
+
+\rcomment{\textbf{M6. Flume set-up and comparison data (Sections 7.4--7.8).} (i) The spanwise spacing ($\Delta y = 40$ mm) is coarser than the kernel ($\varepsilon = 15$ mm); please justify this or test $\varepsilon/\Delta y \gtrsim 1$. (ii) Please check whether the sampled velocity actually differs between $C_{dn} = 3$ and 4 before invoking the sink. (iii) The linear ``forcing correction'' is inappropriate for a load that scales with $u_w^2$. Please rerun at the achieved heights and fix the outlet reflection at H070T15. The mesh-dependent 7--9 mm set-up also points to a mass-balance problem. (iv) The experimental base-force reference is a colour-bar saturation limit, not a measurement. (v) Correct the sampling phase lead $k\ell_s$ analytically and compare the absolute wave--response phase. Also note that fixed upstream sampling will not carry over to canopies or nets.}
+
+\begin{reply}
+Thank you.
+
+(i) The text now explains that the source is in effect uniform over the spanwise cell that holds the stem, that the normalisation keeps the resultant exact, and that the lateral structure of the wake is not resolved, which would matter in a canopy (\pg{r4c6}). We did not run a finer spanwise mesh.
+
+(ii) We checked. It does not differ, and the explanation has been withdrawn, as described in our reply to comment 5 of Reviewer 3 (\pg{r3c5}).
+
+(iii) Both corrections are now given, and the stated range holds under either (\pg{r3c10}). The reruns were not made. The set-up is a net inflow at the wave boundary (\pg{r3c10b}). These are our replies to comment 10 of Reviewer 3.
+
+(iv) Agreed, and the claim has been withdrawn (\pg{r3c9b}).
+
+(v) The lead is $35^{\circ}$ analytically and $36^{\circ}$ to $37^{\circ}$ in the output, and the absolute phase is not compared (\pg{r3c5c}). The text now notes that sampling at a fixed upstream distance is suited only to an isolated member (\pg{r3c5b}).
+\end{reply}
+
+\rcomment{\textbf{M7. Relaxation, time step and cost.} The relaxation factor $\alpha_f$ of Eq.~(20) is never reported. Since it relaxes against the previous time step, it acts as a filter with time constant $\Delta t(1-\alpha_f)/\alpha_f$, which may explain the 12\% change between $\Delta t = 10^{-4}$ and $2.5\times10^{-4}$ s in Section 6.4. Please report $\alpha_f$ for all cases and verify the time step for C3/C4. Each flume condition costs about 37\,000 core-hours for a single stem; including $\partial f_d/\partial\dot{w}$ in the structural Jacobian may relax this. A cost breakdown and a scaling or multi-stem test are needed to support the efficiency and scalability claims.}
+
+\begin{reply}
+Thank you. The values of $\alpha_f$ are reported in reply to comment 6 of Reviewer 5. It is 1 in the leaflet case, so the filter is not active there and cannot explain the 12\% change, which the text now states (\pg{r4c7b}). The time step was not verified for C3 and C4, and this is stated as a limitation.
+
+The reviewer's suggestion on the Jacobian is right. Making the drag implicit would remove the stability limit of the explicit exchange, and this is now noted with that limit (\pg{r4c7}). We have no scaling or multi-stem test, so the efficiency and scalability claims have been reduced, as described in our reply to comment 11 of Reviewer 3 (\pg{r3c11}, \pg{r3c11c}). The cost breakdown is given there as well. The structural solve and the coupling take 0.02 to 0.03 s per time step, and the rest is the flow solution (\pg{r2c4c}).
+\end{reply}
+
+\rcomment{\textbf{m1. Sign in Eq.~(19).} With $U_{r,i}$ the fluid velocity relative to the beam, drag on the beam acts along $+U_{r,i}$; Eqs.~(6), (19) and (23) are mutually inconsistent in sign and wording.}
+
+\begin{reply}
+Thank you. Corrected as described in our reply to comment 8 of Reviewer 3 (\pg{r3c8}, \pg{r3c8c}).
+\end{reply}
+
+\rcomment{\textbf{m2. Force conservation.} Eq.~(14) uses ``$\approx$'' despite the exactness claim, and the beam receives $f_iL_i$ while the fluid receives $f_k\Delta s_k$; these differ at the end nodes and under stretching. Please define $\Delta s_k$ and show equality.}
+
+\begin{reply}
+Thank you. The reviewer has identified the reason exactly. The two lengths differ by the axial strain and by the difference between the chord and the arc of the curved centreline, so the two sums differ by $2\times10^{-4}$ in the channel benchmark and by less than $10^{-5}$ in the flume. They do not differ at the end nodes. This is now explained (\pg{r3c7}), and the exactness claim has been corrected in Conclusion 1 (\pg{r3c7c}).
+\end{reply}
+
+\rcomment{\textbf{m3. Notation.} $\ell_s = r_s^\star L_{\mathrm{ref}}$ is defined as dimensionless, yet $r_s$ is given in mm, and $L_{\mathrm{ref}}$ is undefined for rectangular sections. $U_r$ denotes three different quantities (compression velocity, Ursell number, relative velocity).}
+
+\begin{reply}
+Thank you. The sampling distance is now a length only, as changed in reply to comments 7 and 11 of Reviewer 5. The compression velocity is now $\mathbf{U}_c$ and the Ursell number $\mathcal{U}$ (\pg{r4c10}).
+\end{reply}
+
+\rcomment{\textbf{m4. Missing structural references.} Cite Simo (1985) and Simo \& Vu-Quoc (1986), and standard SO(3) update references (e.g. Cardona \& G\'eradin 1988; Crisfield \& Jeleni\'c 1999) instead of Refs.~[37,38].}
+
+\begin{reply}
+Thank you. All four have been added, with Ibrahimbegovi\'c et al.\ (1995), in place of the earlier two (\pg{r3c15}, \pg{r3c15c}).
+\end{reply}
+
+\rcomment{\textbf{m5. Quasi-2D benchmarks.} In the one-cell-thick domains the ``2-D'' Gaussian reduces to a 1-D distribution with $\varepsilon$ larger than the depth; please state this and define the force per unit span. For the leaflet, give the cross-section width and second moment of area.}
+
+\begin{reply}
+Thank you. Both are now stated (\pg{r3c20}, \pg{r3c24}).
+\end{reply}
+
+\rcomment{\textbf{m6. Set-up details.} State whether $\varepsilon$ is fixed across the meshes of Section 5.4 and report a GCI. For Sections 6--7, give the wall boundary conditions, turbulence treatment, schemes, number of PIMPLE correctors and tolerances. Quantify the numerical damping of the first-order backward scheme at coarse time steps.}
+
+\begin{reply}
+Thank you. The kernel width is fixed, and the grid convergence index of the fine mesh is 0.02\% (\pg{r4c13}). The boundary conditions, turbulence treatment, schemes and solver settings are given for all cases (\pg{r3c16}, \pg{r3c26}). The damping ratio of the scheme is $\omega\Delta t/2$, which reaches 2\% at the first natural frequency of the leaflet at the coarsest step and is of order $10^{-3}$ or below at the steps used (\pg{r3c17c}).
+\end{reply}
+
+\rcomment{\textbf{m7. Parallel edge cases.} Handle a query point on a processor face with a simple tie-break, and warn rather than silently assign zero load when no rank finds a point.}
+
+\begin{reply}
+Thank you. We agree. Neither is in the released implementation, and the text now says so and names both as required additions, as in our reply to comment 7 of Reviewer 3 (\pg{r3c7b}).
+\end{reply}
+
+\rcomment{\textbf{m8. Presentation.} State the digitisation uncertainty of the reference traces. The single-mode POD result and the agreement with Chen \& Zou are expected by construction and should not be presented as strong evidence. In Appendix A, compare meshes over the same time window. Remove ``Accessed'' dates from journal references and check Ref.~[8]. Shorten the Conclusions and future-work paragraphs, and move the tolerance and sensitivity sweeps to an appendix.}
+
+\begin{reply}
+Thank you. The scatter of the digitised leaflet traces is given with \loc{Table~\mref{tab:leaflet_metrics}}. The POD result and the agreement with Chen and Zou are now described as expected and not as independent evidence (\pg{r3c9}, \pg{r4c15}). The different window of the fine mesh is stated in the main text (\pg{r3c30}). The access dates have been removed, and the entry of Jha and Schmitz now prints R2. The conclusions have been shortened and separated from the outlook (\pg{r3c13b}), and the tolerance and discretisation studies now form \mapp{app:beamtunnel_numerics}.
+\end{reply}
+
+\rcomment{\textbf{m9. Unified fixed-grid frameworks and slender-body precedents (Introduction, p.~2).} Fixed-grid monolithic formulations are a further established route to the same goal and could be briefly acknowledged, e.g. Sugiyama et al.\ (2011); Farahbakhsh et al.\ (2016, 2023). The immersed-boundary filament models of Zhu \& Peskin (2002) and Huang, Shin \& Sung (2007) are close precedents and should be discussed.}
+
+\begin{reply}
+Thank you for these references. The monolithic fixed-grid route is now acknowledged with the three works named (\pg{r4c16}), and the two filament models are discussed with the centreline immersed boundary methods (\pg{r2c1}).
+\end{reply}
