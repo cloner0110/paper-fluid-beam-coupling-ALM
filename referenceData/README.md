@@ -7,7 +7,8 @@ matching case in `cases/`.
 
 The curves were digitised with [WebPlotDigitizer](https://automeris.io). The marker values of
 Figures 5 and 12(b) of Jacobsen et al. (2019) were read from the vector graphics of the
-published article, as the headers of those two files state.
+published article, as the headers of those two files state, and the values of its Figures 14(a)
+and 14(c) were read from the colour maps, as described below.
 
 ## beamInChannel
 
@@ -45,8 +46,14 @@ doi:10.1017/jfm.2019.739. Mimic 3, stem length l = 0.30 m.
 | `mimic3_fig14d_s0.75.csv` | Figure 14(d) | The same at s/l = 0.75 | t/T, x_s/l |
 | `mimic3_fig14d_s0.50.csv` | Figure 14(d) | The same at s/l = 0.50 | t/T, x_s/l |
 | `mimic3_fig14d_s0.25.csv` | Figure 14(d) | The same at s/l = 0.25 | t/T, x_s/l |
+| `mimic3_fig14ac_force_shear.csv` | Figures 14(a) and 14(c) | Distributed total force and shear force at seven heights, base shear and root bending moment, wave H040T20 | see file header |
 | `mimic3_fig5_metrics_l030.csv` | Figure 5 | Tip motion about its time mean, normalised by the wave excursion a_w, per wave condition | see file header |
 | `mimic3_fig12b_cd_l030.csv` | Figure 12(b) | Fitted drag coefficient against KC, per wave condition | see file header |
+
+The values of Figures 14(a) and 14(c) were read from the colour maps through their colour bars. The
+five labelled ticks of each bar fix a linear scale, and every pixel of the map takes the value of
+the nearest bar colour. The bars run to about +-143 mN/m and +-28 mN, and the integral of the force
+map reproduces the shear map to within about 1 mN.
 
 Here `s` is the arc length from the clamped root, `x_s` the horizontal displacement of the stem
 and `T` the wave period. The time axis of Figure 14(d) is that of the experiment, which starts
