@@ -81,7 +81,7 @@ The main changes are the following.
 \setlength{\itemsep}{2pt}
 \item The structural solver is now verified against an exact solution, with its order of convergence, and this part forms an appendix.
 \item The two channel cases are presented as comparisons with published numerical solutions. For the leaflet, the amplitude error and the phase lead are reported for each case, and the earlier claim of verification is withdrawn.
-\item For the wave flume, the attribution of the amplitude deficit to fluid inertia is withdrawn. The discussion now names three candidates and bounds the contribution of the omitted added mass. The simulated loads are compared with the experimental reconstruction through the base shear and the root bending moment.
+\item For the wave flume, the attribution of the amplitude deficit to fluid inertia is withdrawn. The discussion now names three candidates and gives a first-mode estimate of the contribution of the omitted added mass. The simulated loads are compared with the experimental reconstruction through the base shear and the root bending moment.
 \item New results requested by the reviewers have been added, namely \revred{a sweep of the sampling distance in the flume}, a comparison of the channel case on 1, 2, 4 and 10 ranks, a stability limit for the explicit coupling, and an analysis of the fluid inertia on the rigid leaflet.
 \item The drag law is written in the form that is implemented, and the operator and solver settings of the three cases are tabulated.
 \item The numerical studies of the channel case have moved to an appendix, the conclusions are separated from the limitations and outlook, and the text has been tightened throughout. The manuscript is nevertheless longer than the original, because the requested additions outweigh the cuts.
@@ -94,7 +94,7 @@ We hope that the revised manuscript answers the concerns of the reviewers, and w
 \vspace{4pt}
 Yours sincerely,
 
-A.~Taran, S.~Bali, \v{Z}.~Tukovi\'{c}, V.~Pakrashi and P.~Cardiff
+Authors.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \reviewer{1}
@@ -109,25 +109,25 @@ We sincerely thank the reviewer for the careful reading of the manuscript and fo
 \rcomment{Page 2: Explain variable names, like CaL/KC}
 
 \begin{reply}
-Thank you for pointing this out. The combination CaL/KC was used in the Introduction before its symbols had been introduced. The Introduction now explains each of them in words at first use, namely the Cauchy number Ca, the Keulegan--Carpenter number KC and the relative blade length L, and points to their formal definitions in \loc{Eq.~(\mref{eq:flexveg_nondim})}. It also states what the combination means physically, namely that it is proportional to the square of the ratio of a structural time scale of the blade in water to the wave period (\pg{r1c1}).
+The combination CaL/KC was used in the Introduction before its symbols had been introduced. The Introduction now explains each of them in words at first use, namely the Cauchy number Ca, the Keulegan--Carpenter number KC and the relative blade length L, and points to their formal definitions in \loc{Eq.~(\mref{eq:flexveg_nondim})}. It also states what the combination means physically, namely that it is proportional to the square of the ratio of a structural time scale of the blade in water to the wave period (\pg{r1c1}).
 \end{reply}
 
 \rcomment{Page 3: Remove ``There is no body fitted...''. You explained this detail often enough.}
 
 \begin{reply}
-We agree, and thank the reviewer for the careful reading. The sentence has been removed from the opening paragraph of \msec{sec:mathmodel} (\pg{r1c2}).
+We agree. The sentence has been removed from the opening paragraph of \msec{sec:mathmodel} (\pg{r1c2}).
 \end{reply}
 
 \rcomment{Page 4: Define all variable names used}
 
 \begin{reply}
-Thank you. We went through Section~\mref{sec:mathmodel} symbol by symbol and added every definition that was missing. These are the subscripts that denote the two fluids, the position vector in the modified pressure, the wavelength, the wave period and the gravitational acceleration (\pg{r1c3a}), the beam length, the centreline displacement and the rotation vector (\pg{r1c3b}), the moduli and the cross-section properties that appear in the stiffness matrices, the beam density and the overdot notation for time derivatives (\pg{r1c3c}), and the beam and fluid accelerations in the added-mass expression (\pg{r1c3d}).
+We went through Section~\mref{sec:mathmodel} symbol by symbol and added every definition that was missing. These are the subscripts that denote the two fluids, the position vector in the modified pressure, the wavelength, the wave period and the gravitational acceleration (\pg{r1c3a}), the beam length, the centreline displacement and the rotation vector (\pg{r1c3b}), the moduli and the cross-section properties that appear in the stiffness matrices, the beam density and the overdot notation for time derivatives (\pg{r1c3c}), and the beam and fluid accelerations in the added-mass expression (\pg{r1c3d}).
 \end{reply}
 
 \rcomment{Page 5: Most people are familiar with FEA, but fewer might understand how you impose BC on the structural mesh and how it relates to the geometry, so maybe clarify those details with a sketch. Possibly it can be added to Fig 2.}
 
 \begin{reply}
-Thank you for this helpful suggestion, which we have followed. A new sketch, \loc{Figure~\mref{fig:beamFVMesh}}, has been added to \msec{sec:beamFVDiscretisation} (\pgl{fig:beamFVMesh}). It shows the physical structure with its centreline, the one-dimensional mesh of control volumes along that centreline with the notation of Eqs.~(\mref{eq:fvForceBalance}) and (\mref{eq:fvMomentBalance}), and the two end faces on which the boundary conditions are imposed. Reviewer 5 asked for the same sketch in their comment 4.
+We have followed this suggestion. A new sketch, \loc{Figure~\mref{fig:beamFVMesh}}, has been added to \msec{sec:beamFVDiscretisation} (\pgl{fig:beamFVMesh}). It shows the physical structure with its centreline, the one-dimensional mesh of control volumes along that centreline with the notation of Eqs.~(\mref{eq:fvForceBalance}) and (\mref{eq:fvMomentBalance}), and the two end faces on which the boundary conditions are imposed. Reviewer 5 asked for the same sketch in their comment 4.
 
 A new paragraph in \msec{sec:beamFVDiscretisation} (\pg{r1c4}) accompanies the sketch. It explains that only the centreline is meshed, that the cross-section enters through its area and its second moments of area, and how the boundary conditions are applied. At a clamped end the displacement and the rotation of the end face are prescribed, and at a free end the force and moment resultants on the end face are prescribed, exactly as on the boundary faces of any cell-centred finite volume discretisation.
 
@@ -137,7 +137,7 @@ We placed the sketch in a figure of its own rather than in the existing Figure~\
 \rcomment{Page 6: and later: The whole discussion about velocity sampling locations is somewhat confusing. Picking a point in line with the incoming wave is wrong, as it sits in the shadow of the AL when the flow returns. Methods used by the wind turbine people (circles etc) also make no physical sense in your application. You mention some better options to test in future work, for a single stem in a wide channel I would sample in line with a lateral offset to avoid phase and wake issues (But I agree this also won't work for entire canopies).}
 
 \begin{reply}
-We thank the reviewer for this comment, which showed us that the description of the sampling was not clear enough. We have revised the text as follows.
+This comment showed us that the description of the sampling was not clear enough, and we have revised the text as follows.
 
 First, the reviewer is right that a point fixed in line with the incoming wave would sit in the shadow of the actuator line when the flow returns, and the manuscript did not say clearly what happens in that case. The sampling point is not fixed. Its direction is rebuilt at every time step from the instantaneous relative velocity between the fluid and the beam, so when the flow returns the point moves to the side from which the flow now arrives. This is now stated explicitly in \msec{sec:almSampling} (\pg{r1c5a}).
 
@@ -145,7 +145,7 @@ Second, we have checked how far the wake can be carried in a returning flow. In 
 
 Third, we agree that the sampling methods of the wind-turbine community are not appropriate for this application, and \msec{sec:almSampling} now says why (\pg{r1c5c}). They rest on cancelling the velocity induced by the bound circulation of a lifting section, whereas a drag-dominated member induces a one-sided velocity deficit that such averaging does not remove.
 
-Finally, we are grateful for the suggestion of sampling with a lateral offset. For a single stem in a wide flume it avoids both the phase shift of an upstream point and the returning wake. We have added it to \msec{sec:flexveg_setup} (\pg{r1c5d}) and to the outlook in \msec{sec:conclusion} (\pg{r1c5e}), together with the reviewer's observation that it does not carry over to canopies, and we have identified it as future work.
+Finally, sampling with a lateral offset, as the reviewer suggests, avoids both the phase shift of an upstream point and the returning wake for a single stem in a wide flume. We have added it to \msec{sec:flexveg_setup} (\pg{r1c5d}) and to the outlook in \msec{sec:conclusion} (\pg{r1c5e}), together with the reviewer's observation that it does not carry over to canopies, and we have identified it as future work.
 \end{reply}
 
 \rcomment{Page 7: Don't think readers need a third reminder that AL don't impose a no-slip condition and don't share a beam surface in the fluid mesh.}
@@ -157,7 +157,7 @@ We agree. The sentence has been removed from \msec{sec:almCentreline} (\pg{r1c6}
 \rcomment{Page 13: Your chosen comparison cases suffer from a number of experimental weaknesses (no confidence limits on most experimental data) and other numerical results also cause some doubts. Why would you not rather verify your code against a simple analytical solution before going to fairly complex experiments?}
 
 \begin{reply}
-Thank you for this valuable suggestion, which has strengthened the paper. We have added a verification against an exact solution. The cantilever case admits one, the elastica of an inextensible cantilever under its self-weight and a tip load, and the structural solver is now compared with it at every load level (\mapp{sec:cantilever}, \pg{r1c7a}, and the two new columns of \loc{Table~\mref{tab:cantilever}}, \pgl{tab:cantilever}). This part of the manuscript was Section 4 in the original submission and now forms Appendix~\mref{sec:cantilever}, as proposed by Reviewer 5 in their comment 9. The solver reproduces the exact solution to four decimal places in metres at six of the seven load levels, and it converges to it at second order (reply to comment 21 of Reviewer 3). At 0.294 N it gives 0.2270 m against the exact 0.2272 m, a difference of 0.09\%, which the text now states. This comparison involves no experimental uncertainty.
+We have added a verification against an exact solution, as suggested. The cantilever case admits one, the elastica of an inextensible cantilever under its self-weight and a tip load, and the structural solver is now compared with it at every load level (\mapp{sec:cantilever}, \pg{r1c7a}, and the two new columns of \loc{Table~\mref{tab:cantilever}}, \pgl{tab:cantilever}). This part of the manuscript was Section 4 in the original submission and now forms Appendix~\mref{sec:cantilever}, as proposed by Reviewer 5 in their comment 9. The solver reproduces the exact solution to four decimal places in metres at six of the seven load levels, and it converges to it at second order (reply to comment 21 of Reviewer 3). At 0.294 N it gives 0.2270 m against the exact 0.2272 m, a difference of 0.09\%, which the text now states. This comparison involves no experimental uncertainty.
 
 We also agree with the reviewer about the experimental data. The differences from the measurements, of up to 1.74\%, are an order of magnitude larger than the differences from the exact solution. The text now attributes them to the uncertainty of the measured loads, dimensions and material properties, for which the reference reports no confidence limits, rather than to the numerical error of the solver (\pg{r1c7b}).
 
@@ -167,13 +167,13 @@ For the coupled problem we are not aware of a closed-form solution for a flexibl
 \rcomment{Page 14: Figure 4, Fig 13, Fig 22,23 etc Adjust size of plots to be identical.}
 
 \begin{reply}
-Thank you for noticing this. The panels of these figures have been rescaled so that the panels within each figure have the same height. In the numbering of the revised manuscript they are \loc{Figure~\mref{fig:cantilever_load_deflection}} (\pgl{fig:cantilever_load_deflection}), \loc{Figure~\mref{fig:leaflet_dragCalib}} (\pgl{fig:leaflet_dragCalib}), \loc{Figure~\mref{fig:flexveg_range_envelope}} (\pgl{fig:flexveg_range_envelope}) and \loc{Figure~\mref{fig:flexveg_heatmaps}} (\pgl{fig:flexveg_heatmaps}). In Figure~\mref{fig:flexveg_heatmaps} the two simulated maps are now identical in size, and the two panels reproduced from the reference experiment keep their original aspect ratios at the same height. We checked the other multi-panel figures as well. Their panels were already identical in size, with the exception of Figure~\mref{fig:beamInTunnel_dragcalib}, which pairs a mesh schematic with a convergence plot and was left unchanged.
+The panels of these figures have been rescaled so that the panels within each figure have the same height. In the numbering of the revised manuscript they are \loc{Figure~\mref{fig:cantilever_load_deflection}} (\pgl{fig:cantilever_load_deflection}), \loc{Figure~\mref{fig:leaflet_dragCalib}} (\pgl{fig:leaflet_dragCalib}), \loc{Figure~\mref{fig:flexveg_range_envelope}} (\pgl{fig:flexveg_range_envelope}) and \loc{Figure~\mref{fig:flexveg_heatmaps}} (\pgl{fig:flexveg_heatmaps}). In Figure~\mref{fig:flexveg_heatmaps} the two simulated maps are now identical in size, and the two panels reproduced from the reference experiment keep their original aspect ratios at the same height. We checked the other multi-panel figures as well. Their panels were already identical in size, with the exception of Figure~\mref{fig:beamInTunnel_dragcalib}, which pairs a mesh schematic with a convergence plot and was left unchanged.
 \end{reply}
 
 \rcomment{Page 19: You mention viscous flow and show a nice vortex, but no turbulence modelling assumptions for the CFD part, which seems rather important for calculating Cd.}
 
 \begin{reply}
-Thank you for raising this point. The manuscript indeed did not state it. No turbulence model is used in any of the simulations.
+The manuscript indeed did not state it. No turbulence model is used in any of the simulations.
 
 In the two channel benchmarks the flow is laminar, with Reynolds numbers between 0.6 and 15 in Section~\mref{sec:beamtunnel} and between 1 and 10 in Section~\mref{sec:leaflet}, so the Navier--Stokes equations are solved directly. This applies to the coupled simulations and also to the rigid-plate calculations from which the drag coefficients are obtained, so those coefficients carry no turbulence-modelling assumption. This is now stated in \msec{sec:beamtunnel_geometry} (\pg{r1c9a}) and \msec{sec:leaflet_geometry} (\pg{r1c9b}).
 
@@ -183,7 +183,7 @@ In the wave flume no turbulence model is applied either. There the drag coeffici
 \rcomment{Page 31: While you mention that the blade blocks a small fraction of the tank, especially compared to earlier results, you never discuss ``blockage effects'' which have standard treatments and corrections in experimental tank testing.}
 
 \begin{reply}
-Thank you for this suggestion. A discussion of blockage has been added to the opening of \msec{sec:flexveg} (\pg{r1c10}). The blade occupies 1\% of the flume width, and its frontal area is 0.7\% of the wetted cross-section. We relate these values to the standard treatments, namely the blockage ratio of 6\% below which West and Apelt [1] found the effect on the drag of a cylinder to be small, and the correction of Maskell [2] for a bluff body in a closed test section, which amounts to a few percent of the dynamic pressure here. Both references have been added to the manuscript.
+A discussion of blockage has been added to the opening of \msec{sec:flexveg} (\pg{r1c10}). The blade occupies 1\% of the flume width, and its frontal area is 0.7\% of the wetted cross-section. We relate these values to the standard treatments, namely the blockage ratio of 6\% below which West and Apelt [1] found the effect on the drag of a cylinder to be small, and the correction of Maskell [2] for a bluff body in a closed test section, which amounts to a few percent of the dynamic pressure here. Both references have been added to the manuscript.
 
 The new text also explains why no blockage correction is applied in our comparisons. The computational domain reproduces the full width and depth of the flume, and the drag coefficients were fitted in that same flume from forces measured on the same blade, so the confinement of the experiment is present on both sides of the comparison. A correction would be needed only if the coefficients were transferred to an unbounded flow.
 \end{reply}
@@ -203,7 +203,7 @@ We agree. The sentence has been removed from \msec{sec:flexveg_cd} (\pg{r1c12}).
 \rcomment{I enjoyed the discussion of added mass, among other related issues. You could clarify more clearly that added mass in simulations of fully resolved bodies in dense fluids are troublesome since they cause a change in fluid force such that a position derived via F=ma will overshoot. Iterative solutions (or smart underrelaxation) can still always find the correct new position. The force imposed on the fluid by AL is not strongly coupled with deformation, so the problem is in some ways more difficult, but adding an addedmass coefficient when evaluating a new position should work well....}
 
 \begin{reply}
-We thank the reviewer for the kind words and for this clear physical explanation, which we have taken up in the manuscript. The outlook in \msec{sec:conclusion} (\pg{r1c13}) now draws the distinction that the reviewer describes.
+We have taken up this clear physical explanation in the manuscript. The outlook in \msec{sec:conclusion} (\pg{r1c13}) now draws the distinction that the reviewer describes.
 
 In a body-resolved calculation the fluid force responds instantaneously to the acceleration of the structure. In a dense fluid a new position obtained from the structural momentum balance with the fluid force of the previous iterate therefore overshoots, and sub-iterations with under-relaxation are needed to converge on the correct position. In the actuator-line formulation the force depends on the velocity of the beam but not on its acceleration, so this feedback is absent from the exchange, and the added mass has to be supplied by the closure instead.
 
@@ -213,7 +213,7 @@ As the reviewer suggests, an added-mass coefficient applied to the beam inertia 
 \rcomment{Appendix: The variation in mean water level for different mesh sizes is worrying, although I agree with your discussion and relativation. You might want to consider other wavemaking methods and/or solvers for free-surface flows.}
 
 \begin{reply}
-Thank you for this advice. We share the concern, and we are glad that the reviewer agrees with the discussion. \mapp{app:flexveg_mesh} (\pg{r1c14}) now states that the mesh dependence of the mean level is a property of the wave generation and absorption rather than of the beam--fluid coupling, and it names the mean level as the least converged quantity of the study.
+We share the concern, and we are glad that the reviewer agrees with the discussion. \mapp{app:flexveg_mesh} (\pg{r1c14}) now states that the mesh dependence of the mean level is a property of the wave generation and absorption rather than of the beam--fluid coupling, and it names the mean level as the least converged quantity of the study.
 
 Following the reviewer's suggestion, the appendix now lists the alternatives that give closer control of the mean level, namely relaxation-zone generation and absorption [3], moving-boundary wavemakers [4] and geometric interface advection [5], as the natural choices for cases in which the mean level matters.
 
@@ -223,7 +223,7 @@ The appendix also recalls why the comparisons in this paper are not affected. Th
 \rcomment{You use the terms verification and validation somewhat loosely. See Luis Eca et al...}
 
 \begin{reply}
-Thank you for this comment, with which we agree. The terminology has been revised throughout the manuscript, following E\c{c}a and Hoekstra [6], Roache [7] and Oberkampf and Roy [8].
+We agree. The terminology has been revised throughout the manuscript, following E\c{c}a and Hoekstra [6], Roache [7] and Oberkampf and Roy [8].
 
 The Introduction now defines the terms (\pg{r1c15}). Code verification is a comparison with an exact solution, which is the new elastica comparison of Appendix~\mref{sec:cantilever}. Solution verification is the estimation of the numerical error of a computed solution, which covers the mesh, time-step and tolerance studies. Validation is a comparison with experiment, which covers the cantilever measurements and the wave-flume experiment. The comparisons with published numerical solutions in Sections~\mref{sec:beamtunnel} and~\mref{sec:leaflet} are none of these, because the reference methods solve different mathematical models, and they are now called benchmark comparisons.
 
@@ -243,7 +243,7 @@ We sincerely thank the reviewer for the careful reading of the manuscript and fo
 \rcomment{What is the difference of this model from the immersed boundary method (IBM)? While your beam model does not need to resolve the beam cross-sections, some IBM methods also don't resolve the beam geometries.}
 
 \begin{reply}
-Thank you for this question, which showed us that the Introduction did not separate the two methods clearly.
+This question showed us that the Introduction did not separate the two methods clearly.
 
 The difference lies in what is imposed at the structure. An immersed boundary method imposes a kinematic condition, namely no slip between the fluid and the structure, and the force exchanged with the fluid follows from that condition. The hydrodynamic load is then an outcome of the resolved flow and needs no empirical coefficient, provided that the mesh resolves the flow around the cross-section. An actuator line prescribes the force instead. The fluid velocity at the line is free to differ from that of the structure, and the load is obtained from a sampled velocity through a closure with a drag coefficient.
 
@@ -255,7 +255,7 @@ A new paragraph that makes this distinction has been added to the Introduction (
 \rcomment{End of section 3 ``separate decomposition of the one-dimensional beam mesh'': what is the criterion to decompose the beam mesh, eg. for the vegetation stem in section 7?}
 
 \begin{reply}
-Thank you for pointing this out. The sentence was too brief.
+The sentence was too brief.
 
 The beam mesh is not partitioned. All of its cells are assigned to the master rank, whatever the decomposition of the fluid mesh, and this holds for the vegetation stem of Section~\mref{sec:flexveg} as well as for the two channel cases. The reason is that a beam of at most 160 cells is a negligible part of the computational load, and its Newton system is then solved without any communication between ranks. The fluid mesh is decomposed without reference to the position of the beam, and the two reduction-broadcast pairs described in Section~\mref{sec:almParallelSearch} are the only exchange between the master rank and the ranks that hold the fluid cells around the beam.
 
@@ -265,7 +265,7 @@ This is now stated at the end of \msec{sec:numericalmodel} (\pg{r2c2}). We have 
 \rcomment{Closure is drag only (drag-dominated regime), no inertia. It seems that Tschisgale and Fr\"ohlich [66], Tschisgale et al. [67] did not rely on empirical coefficient to aid the coupling. Can you add more info about this in the introduction?}
 
 \begin{reply}
-Thank you for this suggestion, which we have followed. The reviewer is right. Tschisgale and Fr\"ohlich [11] and Tschisgale et al. [12] use an immersed boundary method in which the flow around each structure is resolved, so the hydrodynamic load, including the added mass, is obtained from the resolved flow and no empirical coefficient is needed. Their coupling also remains stable without any global iteration between the fluid and the structure. The price is a mesh that resolves the flow around every blade, whereas the present method accepts a closure with a prescribed drag coefficient in exchange for a mesh that is much coarser than the cross-section.
+The reviewer is right, and we have followed the suggestion. Tschisgale and Fr\"ohlich [11] and Tschisgale et al. [12] use an immersed boundary method in which the flow around each structure is resolved, so the hydrodynamic load, including the added mass, is obtained from the resolved flow and no empirical coefficient is needed. Their coupling also remains stable without any global iteration between the fluid and the structure. The price is a mesh that resolves the flow around every blade, whereas the present method accepts a closure with a prescribed drag coefficient in exchange for a mesh that is much coarser than the cross-section.
 
 The Introduction now describes these two studies and this trade-off in the new paragraph on \pg{r2c1}. The paragraph that introduces the closure also states that the fluid inertia resolved by those formulations is left out by the present drag law (\pg{r2c3}), which is the limitation quantified in Sections~\mref{sec:leaflet} and~\mref{sec:flexveg}.
 \end{reply}
@@ -273,13 +273,13 @@ The Introduction now describes these two studies and this trade-off in the new p
 \rcomment{Section 7.4, time step 5e-5 is dictated by the beam solver/coupling: way too small for even a CFD numerical flume. How can you improve this?}
 
 \begin{reply}
-We thank the reviewer for raising this point, and we agree that the time step is small. Three remarks put it into context, and all three are now in the manuscript.
+We agree that the time step is small. Three remarks put it into context, and all three are now in the manuscript.
 
 First, the step is closer to the requirement of the wave itself than it may appear. Larsen et al.\ [13] found that a Courant number near 0.05 is needed for the same flow solver to propagate waves without appreciable decay. On the present mesh this corresponds to a step of about $1.5\times10^{-4}$ s, so the coupling increases the number of steps by a factor of about three.
 
 Second, the restriction comes from the sampling operator and not from the actuator-line coupling itself. The velocity is sampled in a single fluid cell, so the line force is discontinuous in the position of the beam, which is the reason the force is held fixed within each step.
 
-Third, three measures would relax it. The beam solver, which is much the cheaper of the two, can be subcycled within each step of the flow solver, as Reviewer 5 also suggests in their comment 18. A sampled velocity that varies smoothly with the position of the beam, such as a kernel-weighted average over the neighbouring cells, removes the discontinuity at its origin. The line force and the beam can then be re-evaluated at every outer iteration under a dynamic relaxation, so that the interface load becomes implicit and the step is set by accuracy alone.
+Third, three measures would relax it. The beam solver, which is much the cheaper of the two, can be sub-cycled within each step of the flow solver, as Reviewer 5 also suggests in their comment 18. A sampled velocity that varies smoothly with the position of the beam, such as a kernel-weighted average over the neighbouring cells, removes the discontinuity at its origin. The line force and the beam can then be re-evaluated at every outer iteration under a dynamic relaxation, so that the interface load becomes implicit and the step is set by accuracy alone.
 
 These points have been added to \msec{sec:flexveg_setup} (\pg{r2c4a}), and the outlook in \msec{sec:conclusion} now names the time step among the benefits of a smooth sampling operator (\pg{r2c4b}). The cost of the present simulations is reported in Section~\mref{sec:flexveg_setup} (Page~\pageref*{M-rev:r2c4c}).
 \end{reply}
@@ -301,19 +301,19 @@ We sincerely thank the reviewer for the careful reading of the manuscript and fo
 \rcomment{In the introduction, on p. 2, the authors mention the combination CaL/KC, which is explained only in Section 7. It would improve readability to already shortly outline it here. Especially a definition of the symbols is missing.}
 
 \begin{reply}
-Thank you for this suggestion. The same point was raised by Reviewer 1 in their comment 1, and it has been addressed as described in our response there. The Introduction now explains the three symbols in words at first use, points to their formal definitions in Eq.~(\mref{eq:flexveg_nondim}), and states what the combination means physically (\pg{r1c1}).
+The same point was raised by Reviewer 1 in their comment 1, and it has been addressed as described in our response there. The Introduction now explains the three symbols in words at first use, points to their formal definitions in Eq.~(\mref{eq:flexveg_nondim}), and states what the combination means physically (\pg{r1c1}).
 \end{reply}
 
 \rcomment{The reviewer would propose to add a subtitle to Section 2.1 and consider the first block of text on p. 3-4 (until ``2.1.1 Regular wave theories, generation, and absorption'') as Section ``2.1.1 Governing equations''. Subsequently, the current section 2.1.1 then becomes 2.1.2. This would feel more natural.}
 
 \begin{reply}
-Thank you. We agree that this reads more naturally. The opening block of Section 2.1 now forms \msec{sec:fluidGoverning}, ``Governing equations'', and the former Section 2.1.1 has become Section~\mref{sec:theory_waves} (\pg{r5c2}).
+We agree that this reads more naturally. The opening block of Section 2.1 now forms \msec{sec:fluidGoverning}, ``Governing equations'', and the former Section 2.1.1 has become Section~\mref{sec:theory_waves} (\pg{r5c2}).
 \end{reply}
 
 \rcomment{In Section 2.3, the authors shortly discuss the omission of the added-mass term. However, the reviewer misses the applicability here. Being more specific than just mentioning that it ``is a deliberate scope decision'', might be more convincing.}
 
 \begin{reply}
-Thank you for this comment. We agree that the phrase did not tell the reader where the closure applies, and \msec{sec:beamExternalLoading} now states the applicability explicitly (\pg{r5c3}).
+We agree that the phrase did not tell the reader where the closure applies, and \msec{sec:beamExternalLoading} now states the applicability explicitly (\pg{r5c3}).
 
 The omission restricts the closure to drag-dominated conditions in which the structure responds quasi-statically, and two dimensionless groups delimit those conditions. The inertia force relative to the drag decreases in inverse proportion to the Keulegan--Carpenter number, so that number has to be large. For a flexible blade in waves, the added mass stays out of the dynamics of the response while CaL/KC remains below about 0.2 [14]. The text also states where the cases of the paper lie. The wave-flume cases have Keulegan--Carpenter numbers of 19 to 55 and are selected against the second criterion, with one case placed just beyond it as a probe of the boundary.
 \end{reply}
@@ -321,7 +321,7 @@ The omission restricts the closure to drag-dominated conditions in which the str
 \rcomment{In Section 3.1, would it be helpful to add a figure with the beam control volume and corresponding symbols in Eq. 9-10 indicated?}
 
 \begin{reply}
-Thank you for this suggestion. Reviewer 1 asked for the same sketch in their comment 4, and it has been added as \loc{Figure~\mref{fig:beamFVMesh}} (\pgl{fig:beamFVMesh}). It shows the control volume with its two neighbours, its two faces, its length, the force and moment resultants on the faces and the distributed loads, in the notation of Eqs.~(\mref{eq:fvForceBalance}) and (\mref{eq:fvMomentBalance}), together with the two end faces on which the boundary conditions are imposed.
+Reviewer 1 asked for the same sketch in their comment 4, and it has been added as \loc{Figure~\mref{fig:beamFVMesh}} (\pgl{fig:beamFVMesh}). It shows the control volume with its two neighbours, its two faces, its length, the force and moment resultants on the faces and the distributed loads, in the notation of Eqs.~(\mref{eq:fvForceBalance}) and (\mref{eq:fvMomentBalance}), together with the two end faces on which the boundary conditions are imposed.
 \end{reply}
 
 \rcomment{The placement of Figure 1 in Section 3.2.1 feels slightly awkward. The reviewer would propose to move it back to Section 3.2.5 as it contains several aspects in its description that have not yet been introduced to the reader, such as upstream sampling.}
@@ -333,7 +333,7 @@ We agree. The diagram has been moved to \msec{sec:almParallelSearch}, where it f
 \rcomment{The methodology contains several concepts that are implemented, but not used to obtain the research results. To avoid confusion, the reviewer would suggest to remove these. For example, in Eq. 17 the plane normal to flatten the stencil. It is not clear in what situation this would be helpful or necessary. Similarly, the force relaxation of Eq. 20 feels out of place since the coupling is currently explicit. The discussion, starting with ``The raw value is sensitive to small fluctuations [...]'' particularly leads to confusion as a tightly coupled scheme is referred to, whereas Figure 1 only provides a weakly coupled (explicit) scheme. At this point in the text, it was not sufficiently clear to the reviewer whether the coupling was implicit or explicit.}
 
 \begin{reply}
-Thank you for this comment. It made us go through the methodology for concepts that are described but not needed, and three of them have been removed.
+This comment made us go through the methodology for concepts that are described but not needed, and three of them have been removed.
 
 First, the reference offset of the actuator point, which was not used in any case, has been removed from Eq.~(\mref{eq:almActuatorPoint}), and the actuator point is now simply the current centre of the beam cell (\pg{r5c6b}). Second, the dimensionless multiplier of the sampling distance has been removed, and the distance is now prescribed directly as a length (\pg{r5c7}), which also answers comments 7 and 11. Third, the option of re-evaluating the force at every outer iteration, which was implemented but not used for any result, has been removed from \msec{sec:almParallelSearch} (\pg{r5c6e}).
 
@@ -347,13 +347,13 @@ Finally, the coupling is explicit, and we agree that the text should say so earl
 \rcomment{The variable r*\_s on p. 8 is not properly defined. What does it represent?}
 
 \begin{reply}
-Thank you for pointing this out. It was the ratio of the sampling distance to a reference length, so it added a symbol without adding information. It has been removed, and the sampling distance $\ell_s$ is now prescribed directly as a length (\pg{r5c7}).
+The variable was the ratio of the sampling distance to a reference length, so it added a symbol without adding information. It has been removed, and the sampling distance $\ell_s$ is now prescribed directly as a length (\pg{r5c7}).
 \end{reply}
 
 \rcomment{Can the authors comment on the stability of this explicit coupling of a light structure with a dense fluid? Is this unconditionally stable? Would the inclusion of added-mass terms interfere with the current stability?}
 
 \begin{reply}
-Thank you for these questions, which led us to add a stability analysis to \msec{sec:almParallelSearch} (\pg{r5c8}).
+These questions led us to add a stability analysis to \msec{sec:almParallelSearch} (\pg{r5c8}).
 
 The explicit coupling is conditionally stable. The drag depends on the velocity of the beam, so it acts on the beam as a damping, and a damping that is evaluated at the start of the step and then held fixed is stable only while the step is short enough. Linearising the line force gives the limit of Eq.~(\mref{eq:almStabilityLimit}), which tightens as the structure becomes lighter relative to the fluid and as the drag coefficient and the relative velocity increase. With the force relaxation the same analysis multiplies the limit by $(2-\alpha_f)/\alpha_f$. For the channel benchmark the estimate is $2.6\times10^{-2}$ s, consistent with the time-step study of Appendix~\mref{app:beamtunnel_numerics}, in which a step of $2\times10^{-2}$ s is stable and larger steps are not.
 
@@ -365,25 +365,25 @@ On the last question, an added-mass term would preserve this property only if it
 \rcomment{The reviewer would propose to move Section 4 ``Verification of the structural solver'' to an appendix.}
 
 \begin{reply}
-We agree, and thank the reviewer for the suggestion, which also shortens the main text. The section now forms \mapp{sec:cantilever} (\pgl{sec:cantilever}). A sentence at the start of \msec{sec:beamtunnel} summarises its outcome and points to it (\pg{r5c9}), and the outline at the end of the Introduction has been updated (\pg{r5c9b}). The appendix also contains the comparison with the exact elastica solution that was added in response to comment 7 of Reviewer 1.
+We agree, and the move also shortens the main text. The section now forms \mapp{sec:cantilever} (\pgl{sec:cantilever}). A sentence at the start of \msec{sec:beamtunnel} summarises its outcome and points to it (\pg{r5c9}), and the outline at the end of the Introduction has been updated (\pg{r5c9b}). The appendix also contains the comparison with the exact elastica solution that was added in response to comment 7 of Reviewer 1.
 \end{reply}
 
 \rcomment{The reviewer appreciates the last paragraph of Section 5.2, which is a very convincing and necessary statement. In general, the limitations of the method are clearly mentioned in the manuscript and supported by the results.}
 
 \begin{reply}
-We thank the reviewer for this encouraging remark.
+This paragraph is unchanged, and the limitations of the method are now also gathered under their own heading in the conclusions (\pg{r3c13b}).
 \end{reply}
 
 \rcomment{In Section 5.4, the authors mention the value r\_s = 3.18 mm (p. 18). What does it represent? Is it equal to l\_s used in Eq. 17? Or rather to r*\_s on p.8? In the latter case, the reviewer would expect this to be dimensionless.}
 
 \begin{reply}
-Thank you for noticing this inconsistency. The value of 3.18 mm is the sampling distance $\ell_s$ of Eq.~(\mref{eq:almSamplingPoint}), which is a length rather than the dimensionless multiplier. The symbol $r_s$ has been replaced by $\ell_s$ in the text, the captions and the table of Sections~\mref{sec:beamtunnel} and~\mref{sec:leaflet} (\pg{r5c11}), and since the multiplier has been removed (comment 7), a single symbol remains. \loc{Table~\mref{tab:beamtunnel_operator_cases}} now also lists the distance in units of the cell size and of the cross-section side (\pgl{tab:beamtunnel_operator_cases}). The legend of panel (b) of \loc{Figure~\mref{fig:beamInTunnel_operator}} has been redrawn with the same symbol (\pgl{fig:beamInTunnel_operator}).
+The value of 3.18 mm is the sampling distance $\ell_s$ of Eq.~(\mref{eq:almSamplingPoint}), which is a length rather than the dimensionless multiplier. The symbol $r_s$ has been replaced by $\ell_s$ in the text, the captions and the table of Sections~\mref{sec:beamtunnel} and~\mref{sec:leaflet} (\pg{r5c11}), and since the multiplier has been removed (comment 7), a single symbol remains. \loc{Table~\mref{tab:beamtunnel_operator_cases}} now also lists the distance in units of the cell size and of the cross-section side (\pgl{tab:beamtunnel_operator_cases}). The legend of panel (b) of \loc{Figure~\mref{fig:beamInTunnel_operator}} has been redrawn with the same symbol (\pgl{fig:beamInTunnel_operator}).
 \end{reply}
 
 \rcomment{Generally in Section 5.4, the reviewer questions whether it makes sense to perform a timestep size sensitivity study for a steady-state response. Was it not possible to run a steady, strongly coupled, simulation?}
 
 \begin{reply}
-Thank you for this remark, with which we agree. The time step is not a discretisation parameter of the steady state itself, and \mapp{app:beamtunnel_numerics} now says so (\pg{r5c12}). The study serves two other purposes. It shows that the plateau does not depend on the transient path by which it is reached, and it locates the stability limit of the explicit coupling, which agrees with the estimate added in response to comment 8.
+We agree. The time step is not a discretisation parameter of the steady state itself, and \mapp{app:beamtunnel_numerics} now says so (\pg{r5c12}). The study serves two other purposes. It shows that the plateau does not depend on the transient path by which it is reached, and it locates the stability limit of the explicit coupling, which agrees with the estimate added in response to comment 8.
 
 A steady, strongly coupled solution, in which a static beam solve alternates with a steady flow solve until both converge, would indeed reach the same state at a lower cost. The coupling is implemented in the transient flow solvers only, so the transient was used as the path to the steady state, and the text now states this as well.
 \end{reply}
@@ -397,39 +397,39 @@ We agree. The two subsections have been combined under a single heading, ``Regul
 \rcomment{Could the authors explain what they mean by ``the baseline [...] sits above the minimum required for a resolved projection [...]'' on p. 20?}
 
 \begin{reply}
-Thank you for asking. The sentence was too compressed. It referred to two constraints on the kernel width, which the text now spells out (\pg{r5c14}). The kernel has to be wider than about two cells, which is commonly taken as the smallest width at which the mesh resolves the Gaussian rather than leaving the source localised at the scale of the grid. Its $3\varepsilon$ support, which is 1.8 mm for the baseline, also has to stay clear of the upper boundary, which lies 2 mm above the tip of the undeformed beam.
+The sentence was too compressed. It referred to two constraints on the kernel width, which the text now spells out (\pg{r5c14}). The kernel has to be wider than about two cells, which is commonly taken as the smallest width at which the mesh resolves the Gaussian rather than leaving the source localised at the scale of the grid. Its $3\varepsilon$ support, which is 1.8 mm for the baseline, also has to stay clear of the upper boundary, which lies 2 mm above the tip of the undeformed beam.
 \end{reply}
 
 \rcomment{Can the authors elaborate whether the combinations given in Table 4 are fixed for the sensitivity study? For example, is the kernel width study performed with varying sampling offsets as well? The current lay-out of the table suggests a connection between the values of epsilon and r\_s on each row.}
 
 \begin{reply}
-Thank you for pointing this out. The two studies are independent. Each varies one setting with the other held at its baseline, so the kernel width is varied at a sampling distance of 3.18 mm and the sampling distance at a kernel width of $6\times10^{-4}$ m. This is now stated at the start of the combined subsection (\pg{r5c13}). The table, now \loc{Table~\mref{tab:beamtunnel_operator_cases}}, has been laid out as two separate parts, each headed by the value at which the other setting is held, so that its rows no longer suggest a connection (\pgl{tab:beamtunnel_operator_cases}).
+The two studies are independent. Each varies one setting with the other held at its baseline, so the kernel width is varied at a sampling distance of 3.18 mm and the sampling distance at a kernel width of $6\times10^{-4}$ m. This is now stated at the start of the combined subsection (\pg{r5c13}). The table, now \loc{Table~\mref{tab:beamtunnel_operator_cases}}, has been laid out as two separate parts, each headed by the value at which the other setting is held, so that its rows no longer suggest a connection (\pgl{tab:beamtunnel_operator_cases}).
 \end{reply}
 
 \rcomment{On p. 31, the authors mention that the ``transfer is possible only because of the weak confinement noted above''. The natural question arising then is whether a two-way coupled simulation (in the form of the momentum source) is still necessary. Given the results of the wave profile, this seems the case, but perhaps the authors could emphasize this more.}
 
 \begin{reply}
-Thank you for this observation, which we have taken up directly after the sentence in question (\msec{sec:flexveg}, \pg{r5c16}).
+We have taken up this observation directly after the sentence in question (\msec{sec:flexveg}, \pg{r5c16}).
 
-We examined this more closely in reply to comment 5 of Reviewer 3, and the answer for this isolated stem is more modest than our first reading. The velocity sampled at the tip and the velocity at the stem each keep the same amplitude across the three drag coefficients tested, so the load on the stem is effectively that of a one-way calculation. The momentum source does leave a velocity deficit downstream of the stem, and the role of the reaction is to carry the presence of the stem into the flow. The new text says this plainly. That modified flow is what neighbouring stems would sample in a canopy, where the accumulated reaction of many stems is what attenuates the wave, and a one-way calculation could not represent it.
+We examined this more closely in reply to comment 5 of Reviewer 3, and the answer for this isolated stem is more modest than our first reading. The velocity sampled at the tip and the velocity at the stem each keep the same amplitude across the three drag coefficients tested, which indicates that the feedback from the momentum source to the load is weak and that the response of the stem is predominantly one-way coupled at this condition. The momentum source does leave a velocity deficit downstream of the stem, and the role of the reaction is to carry the presence of the stem into the flow. The new text says this plainly. That modified flow is what neighbouring stems would sample in a canopy, where the accumulated reaction of many stems is what attenuates the wave, and a one-way calculation could not represent it.
 \end{reply}
 
 \rcomment{In general, would a coupling between tangential and normal drag coefficients make sense in this work, similar to Bral?}
 
 \begin{reply}
-Thank you for this suggestion. In the present formulation the two coefficients are prescribed independently of each other and of the angle between the flow and the beam. Coefficients that depend jointly on that angle, as in the yarn model of Bral et al.\ [17], would enter through the same line-force expression, and we agree that they become necessary for members that are strongly inclined to the flow. In the cases of this paper the normal coefficient is obtained for the configuration at hand, and the tangential coefficient is small, so the tangential term contributes little to the modelled load and the results do not depend on such a coupling. Whether so small a coefficient is adequate at low Reynolds numbers is a separate limitation, addressed in reply to comment 3 of Reviewer 4. This is now stated in \msec{sec:beamExternalLoading} (\pg{r5c17}).
+In the present formulation the two coefficients are prescribed independently of each other and of the angle between the flow and the beam. Coefficients that depend jointly on that angle, as in the yarn model of Bral et al.\ [17], would enter through the same line-force expression, and we agree that they become necessary for members that are strongly inclined to the flow. In the cases of this paper the normal coefficient is obtained for the configuration at hand and the tangential coefficient is prescribed at a small value, so the tangential term contributes little to the modelled load and the modelled results do not depend on such a coupling. This is now stated in \msec{sec:beamExternalLoading} (\pg{r5c17}). A small prescribed coefficient does not establish that the physical tangential resistance is small. At the low Reynolds numbers of the channel benchmark it is not negligible in principle, and its effect on the tip displacement was not quantified, which is the limitation acknowledged in reply to comment 3 of Reviewer 4 (\pg{r3c22}).
 \end{reply}
 
 \rcomment{On p. 35, the authors mention that the stable timestep is governed by the (much cheaper) structural solver. Would it be beneficial to allow the structural solver to subcycle with respect to the expensive flow solver?}
 
 \begin{reply}
-Yes, we agree, and thank the reviewer for the suggestion. The beam solve is much the cheaper of the two, so subcycling it within each step of the flow solver lets the beam keep the short step it needs while the flow advances at its own. It has been added to \msec{sec:flexveg_setup} as the first of three measures that would relax the restriction (\pg{r5c18}). The time step was also raised by Reviewer 2 in their comment 4, and our response there gives the other two measures and puts the present step into context.
+Yes, we agree. The beam solve is much the cheaper of the two, so subcycling it within each step of the flow solver lets the beam keep the short step it needs while the flow advances at its own. It has been added to \msec{sec:flexveg_setup} as the first of three measures that would relax the restriction (\pg{r5c18}). The time step was also raised by Reviewer 2 in their comment 4, and our response there gives the other two measures and puts the present step into context.
 \end{reply}
 
 \rcomment{On p. 45, the authors reason that an exact comparison of computational cost between wall-resolved models and the current ALM based model is not possible because of a difference in architecture. Could the authors at least give an indication by mentioning the reduction in necessary mesh resolution, which is the most important factor which determines the cost?}
 
 \begin{reply}
-Thank you for this suggestion, which we have followed in \msec{sec:flexveg_discussion} (\pg{r5c19}). A method that resolves the flow around the blade needs of the order of ten cells across its width of 8 mm, and has to resolve or model its thickness of 1.6 mm, throughout the volume swept by the stem, which means cells of about 1 mm or smaller. The present cells measure 6 mm $\times$ 40 mm $\times$ 4.1 mm in the same region, so their volume is larger by about three orders of magnitude, and the time step of a resolved calculation would be bound to the smaller cells as well.
+We have followed this suggestion in \msec{sec:flexveg_discussion} (\pg{r5c19}). A method that resolves the flow around the blade needs of the order of ten cells across its width of 8 mm, and has to resolve or model its thickness of 1.6 mm, throughout the volume swept by the stem, which means cells of about 1 mm or smaller. The present cells measure 6 mm $\times$ 40 mm $\times$ 4.1 mm in the same region, so their volume is larger by about three orders of magnitude, and the time step of a resolved calculation would be bound to the smaller cells as well.
 \end{reply}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

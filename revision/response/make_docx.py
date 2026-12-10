@@ -115,7 +115,8 @@ GREEK = {'alpha': 'α', 'delta': 'δ', 'varepsilon': 'ε', 'theta': 'θ', 'nu': 
          'omega': 'ω', 'ell': 'ℓ'}
 GREEK_UP = {'Delta': 'Δ', 'Lambda': 'Λ'}
 BINARY = {'times': '×', 'pm': '±'}
-RELATION = {'approx': ('≈', None), 'le': ('≤', None), 'gtrsim': ('≳', MATHFONT), 'to': ('→', None)}
+RELATION = {'approx': ('≈', None), 'le': ('≤', None), 'gtrsim': ('≳', MATHFONT), 'to': ('→', None),
+            'll': ('≪', MATHFONT)}
 SCRIPT = {'U': '\U0001d4b0', 'O': '\U0001d4aa'}
 
 

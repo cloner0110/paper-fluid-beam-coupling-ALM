@@ -1,0 +1,245 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Flexible beam in a confined channel flow}
+\label{sec:beamtunnel}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\noindent
+\revlabel{r5c9}\rev{The structural solver alone is verified against the exact elastica solution and validated against measurements in Appendix~\ref{sec:cantilever}, where it reproduces the exact tip deflection to within $0.09\%$ and converges at second order. The three cases that follow therefore test the coupling rather than the beam.} The first coupled \rev{benchmark} is the soft-beam case of \citet{zhang_immersed_2012} (Section~6.4, Case~1), in which a slender flexible cantilever clamped to the no-slip wall of a narrow channel is bent into a steady shape by a steady, pressure-driven viscous flow. It is an established benchmark for immersed and meshless FSI formulations \citep{long_coupling_esfem_sph_2021,wang_immersed_esfem_2022,yang_peridynamics_iblbm_2022,yan_explicit_velocity_iblbm_2023}. \rev{The} problem reduces to a static equilibrium in which the drag distributed along the deflected beam is balanced everywhere by the elastic restoring moment.
+
+\noindent
+Every reference study resolves the cantilever as a two-dimensional continuum, and they differ only in the fluid solver and the interface coupling, as Table~\ref{tab:beamtunnel_refstudies} shows. Here the square cross-section enters the formulation only through its area, its second moment of area, and the drag reference length of Section~\ref{sec:almLineForce}. The \rev{two-dimensional} benchmark is solved on a three-dimensional fluid mesh one cell thick in the spanwise direction $z$, so the flow does not vary across the span. The beam is the same Simo--Reissner model used in the other cases, a one-dimensional centreline carrying a three-dimensional cross-section, so its physical thickness still enters the drag law and the projection. \rev{The benchmark therefore tests} whether a one-dimensional beam loaded by a distributed normal drag can reproduce the deflection that a resolved two-dimensional continuum gives, in a confined flow at low Reynolds number. Collapsing the cross-section onto a line \rev{replaces} the resolved pressure and viscous tractions on the beam faces with a single drag coefficient, so the reduction can be trusted only once the tip deflection it predicts falls within the spread of the reference solutions.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Published studies of the flexible-beam-in-channel benchmark of \citet{zhang_immersed_2012} (Section~6.4, Case~1).}
+\label{tab:beamtunnel_refstudies}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.30}
+\begin{tabularx}{\linewidth}{l X X X}
+\toprule
+Study & Structural model & Fluid solver & Coupling \\
+\midrule
+\citet{zhang_immersed_2012}          & 2D ES-FEM-T3 continuum          & Characteristic Galerkin FEM            & Immersed smoothed FEM \\
+\citet{long_coupling_esfem_sph_2021} & 2D ES-FEM continuum             & Smoothed particle hydrodynamics        & Fictitious boundary particles \\
+\citet{yan_explicit_velocity_iblbm_2023} & 2D smoothed point interpolation & Hybrid lattice-Boltzmann flux solver & Immersed boundary \\
+\citet{yang_peridynamics_iblbm_2022} & 2D bond-based peridynamics      & Lattice-Boltzmann                      & Multi-direct-forcing IB \\
+\citet{wang_immersed_esfem_2022}     & 2D ES-FEM continuum             & Edge-based smoothed FEM fluid          & Immersed ES-FEM/ES-FEM \\
+\midrule
+Present work                          & 1D Simo--Reissner FV beam       & Finite volume Navier--Stokes (OpenFOAM) & Actuator-line distributed forcing \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Problem definition}
+\label{sec:beamtunnel_geometry}
+The fluid domain \rev{(Figure~\ref{fig:beamInTunnel_schematic})} is a rectangular channel of streamwise length $L = 4\times10^{-2}~\mathrm{m}$ and transverse height $H = 1\times10^{-2}~\mathrm{m}$, with the origin where the inlet plane meets the lower no-slip wall, $x$ measured downstream and $y$ upward. A slender flexible cantilever of length $b = 8\times10^{-3}~\mathrm{m}$ and uniform square cross-section of side $a = 4\times10^{-4}~\mathrm{m}$ is clamped at $x = L/4$ on the lower wall, occupying $80\%$ of the channel height when undeformed. The thickness-to-length ratio $a/b = 1/20$ places the beam in the slender-cantilever regime.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.95\textwidth]{beamInTunnel_schematic_paper.pdf}
+\caption{The flexible-beam-in-channel \rev{benchmark} problem. The origin $O$ lies where the inlet plane meets the lower wall. The cantilever of length $b$ and square cross-section of side $a$ is clamped at $x = L/4$ on the lower wall and free at its tip. A steady parabolic profile is imposed at the inlet, a zero-pressure outflow on the right, the lower wall is no-slip, and the upper wall is a symmetry plane. Dimensions reproduce \citet{zhang_immersed_2012}, Section~6.4, Case~1, converted to SI units.}
+\label{fig:beamInTunnel_schematic}
+\end{figure}
+
+\noindent
+A steady parabolic horizontal velocity profile is prescribed at the inlet,
+\begin{equation}
+v_x(y) = -150\,y^2 + 3\,y~~~\mathrm{m\,s^{-1}}, \qquad v_y(y) = 0,
+\label{eq:beamtunnel_inlet}
+\end{equation}
+with $y$ in metres, which is the SI form of the profile $v_x = 1.5(-y^2 + 2y)~\mathrm{cm\,s^{-1}}$ in the original paper. It vanishes at the lower wall and attains $U_{\max} = 1.5\times10^{-2}~\mathrm{m\,s^{-1}}$ at the upper symmetry plane. The downstream boundary is an outflow with a fixed reference pressure and zero normal gradient of velocity, the lower boundary a stationary no-slip wall, and the upper boundary a symmetry plane. The front and back faces of the one-cell-thick domain, normal to $z$, are also symmetry planes. Both the fluid and the beam start at rest, with the beam undeformed, and the simulation is advanced with $\Delta t = 10^{-4}~\mathrm{s}$ to $t = 2.5~\mathrm{s}$, by which point the tip velocity has vanished.
+
+\noindent
+Properties are listed in Table~\ref{tab:beamtunnel_properties} and taken without modification from the reference. The beam resultants are linear in the strain measures of Section~\ref{sec:beamSection}, with Young's modulus $E$ and Poisson ratio $\nu_s$, from which the shear modulus follows as $G = E/[2(1+\nu_s)]$. \rev{The} thickness-based Reynolds number \rev{is} $\mathrm{Re}_a = \rho\,U_{\max}\,a/\mu \approx 0.6$, in the Stokes-like regime, with a height-based value of $15$. \revlabel{r1c9a}\rev{At these Reynolds numbers the flow is laminar, so the Navier--Stokes equations are solved directly, with no turbulence model, both in the coupled simulation and in the rigid-plate calibration of Section~\ref{sec:beamtunnel_cd_calibration}, and the drag coefficient obtained there carries no turbulence-modelling assumption.} Gravity is neglected, consistent with the reference.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Fluid and beam properties for the flexible-beam-in-channel \rev{benchmark} problem, following \citet{zhang_immersed_2012}, Section~6.4, Case~1.}
+\label{tab:beamtunnel_properties}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{l c X}
+\toprule
+Quantity & Symbol & Value \\
+\midrule
+\multicolumn{3}{l}{\textbf{Fluid domain}} \\
+\cmidrule(lr){1-3}
+Channel length (streamwise)      & $L$    & $4.0\times10^{-2}~\mathrm{m}$ \\
+Channel height                   & $H$    & $1.0\times10^{-2}~\mathrm{m}$ \\
+Fluid density                    & $\rho$ & $1.0\times10^{3}~\mathrm{kg\,m^{-3}}$ \\
+Dynamic viscosity                & $\mu$  & $1.0\times10^{-2}~\mathrm{Pa\,s}$ \\
+Peak inlet velocity              & $U_{\max}$ & $1.5\times10^{-2}~\mathrm{m\,s^{-1}}$ \\
+\midrule
+\multicolumn{3}{l}{\textbf{Beam}} \\
+\cmidrule(lr){1-3}
+Length                           & $b$        & $8.0\times10^{-3}~\mathrm{m}$ \\
+Cross-section side               & $a$        & $4.0\times10^{-4}~\mathrm{m}$ \\
+Solid density                    & $\rho_s$   & $7.8\times10^{3}~\mathrm{kg\,m^{-3}}$ \\
+Young's modulus                  & $E$        & $1.0\times10^{4}~\mathrm{Pa}$ \\
+Poisson ratio                    & $\nu_s$    & $0.3$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Steady-CFD calibration of the normal drag coefficient}
+\label{sec:beamtunnel_cd_calibration}
+
+\noindent
+The normal drag coefficient in Eq.~\eqref{eq:almLineForce} has to reflect the drag on a rigid cross-section of the same geometry in the same confined channel\rev{, because it absorbs the near-field tractions that the centreline formulation does not resolve}.
+
+\noindent
+A separate steady incompressible CFD simulation was run on the same channel domain, with the flexible cantilever replaced by an undeformed rigid plate of the same square cross-section clamped at the same root location. The boundary conditions and fluid properties are identical to the coupled case. It is solved with the SIMPLE algorithm \citep{patankar_calculation_1972} in the \texttt{simpleFoam} solver of OpenFOAM, on a uniform $150 \times 38$ background hexahedral mesh \revlabel{r3c4}\rev{refined by three levels in a region around the plate and by four to five levels at its surface, which gives $2.9\times10^{5}$ cells and more than twenty cells across the thickness of the plate} (Figure~\ref{fig:beamInTunnel_dragcalib_mesh}), and which captures the upstream stagnation point, the accelerated jet between the plate tip and the upper symmetry boundary, and the leeward recirculation. The reference area is $A_{\mathrm{ref}} = a b = 3.2\times10^{-6}~\mathrm{m^2}$, so the reported coefficient corresponds to the normal drag coefficient of the closure. \rev{The reference velocity is the peak inlet velocity $U_{\max}$, so $C_{dn} = F_{x}/(\tfrac{1}{2}\rho\,U_{\max}^{2}A_{\mathrm{ref}})$ with $F_{x}$ the streamwise force on the plate, and at the final iteration the initial residuals of the momentum and pressure equations are $1.4\times10^{-6}$ and $3.7\times10^{-8}$. The domain is the channel of the benchmark itself, so no domain-size sensitivity arises. Neither a mesh-refinement study of the calibration nor an uncertainty on $C_{dn}$ was carried through to the coupled result. The consistency check of Section~\ref{sec:leaflet_probe} between the calibrated coefficient and the velocity seen by the actuator line was also made for the leaflet only. These are limitations of the present comparison. A consistent calibration would match a rigid actuator line, at the chosen sampling distance, to the body-fitted force and root moment, which would remove part of the sensitivity to the sampling distance reported in Section~\ref{sec:beamtunnel_sensitivity}.} The plate is held straight while the coupled beam bends downstream and blocks less of the channel, which matters less than it appears, because the actuator line multiplies $C_{dn}$ by the velocity sampled in the deformed configuration, and that velocity already reflects the wider gap above the deflected tip.
+
+\begin{figure}[!ht]
+\centering
+\begin{subfigure}[b]{0.55\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{dragCalib_mesh_schematic.pdf}
+  \caption{}
+  \label{fig:beamInTunnel_dragcalib_mesh}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.43\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{cd_calibration.pdf}
+  \caption{}
+  \label{fig:beamInTunnel_cd_calibration}
+\end{subfigure}
+\caption{Steady-CFD calibration of the normal drag coefficient. (a) Mesh topology: a uniform $150 \times 38$ background mesh with \rev{local refinement} around the rigid plate (red zone). (b) Convergence of $C_{dn}$ over the SIMPLE outer iterations (blue dash-dotted), with the converged value $C_{dn} = 26.73$ marked in red.}
+\label{fig:beamInTunnel_dragcalib}
+\end{figure}
+
+\noindent
+A rapid initial transient brings $C_{dn}$ down to approximately $25.5$ at iteration $700$ \rev{(Figure~\ref{fig:beamInTunnel_cd_calibration})}, after which a slow drift, reflecting the residual pressure adjustment in the highly viscous flow, carries it toward an asymptotic value of $26.7$ at iteration $2950$, the change between iterations $2000$ and $2950$ being below $0.5\%$. The value $C_{dn} = 26.73$ is read directly off the converged plateau, with no rounding, no empirical adjustment, and no tuning against the reference tip displacement. \revlabel{r3c22}\rev{The tangential coefficient is fixed at $C_{dt} = 0.01$, a value representative of the skin friction of a smooth surface at high Reynolds numbers \citep{hoerner_fluid_1965}. At the Reynolds numbers of this benchmark the tangential resistance of a slender body is about half its normal resistance, so this value underestimates the tangential load. The cantilever also deflects by about $70\%$ of its length, so its outer part is far from normal to the flow. The tangential term is therefore not negligible in principle here, and its effect on the tip displacement was not quantified.}
+
+\noindent
+This calibration is a one-time, geometry-specific step rather than a free parameter of the method. What makes it necessary here is confinement. The undeformed cantilever spans $80\%$ of the channel height, so the drag on it is set by the proximity of the walls as much as by the cross-section, whereas the generic correlations, such as the flat-plate values of \citet{hoerner_fluid_1965} or the low-Reynolds cylinder estimate from Oseen's linearisation \citep{lamb_hydrodynamics_1932}, are derived for a body in an unbounded stream. Reading $C_{dn}$ off a steady CFD run on the confined geometry sidesteps that mismatch, and the same procedure can be repeated for any new blockage ratio. In an unbounded or weakly confined flow no such run is needed, and the wave-driven stem of Section~\ref{sec:flexveg} takes its coefficient from drag fits published alongside the reference experiment. Confinement changes the value of the coefficient, not the form of the closure.
+
+\subsection[Comparison with the reference solutions]{\rev{Comparison with} the reference solutions}
+\label{sec:beamtunnel_verification}
+
+\noindent
+With $C_{dn}$ fixed, the coupled simulation is run to steady state. Figure~\ref{fig:beamInTunnel_verification} compares the predicted steady tip horizontal displacement against the values reported in the literature. The shaded band spans $4.7$ to $6.0~\mathrm{mm}$ and brackets the steady tip displacements digitised from the published curves of \citet{zhang_immersed_2012}, \citet{long_coupling_esfem_sph_2021}, and \citet{yan_explicit_velocity_iblbm_2023}. The other two studies of Table~\ref{tab:beamtunnel_refstudies}, \citet{yang_peridynamics_iblbm_2022} and \citet{wang_immersed_esfem_2022}, report lower steady displacements, below $4.7~\mathrm{mm}$, so the five published solutions together span a wider range that extends below the band. \revlabel{r3c22b}\rev{The individual steady values are $5.2~\mathrm{mm}$ for \citet{zhang_immersed_2012}, $5.98~\mathrm{mm}$ for \citet{long_coupling_esfem_sph_2021} and $5.8566~\mathrm{mm}$ for \citet{yan_explicit_velocity_iblbm_2023} inside the band, and $4.377~\mathrm{mm}$ for \citet{yang_peridynamics_iblbm_2022} and $4.655~\mathrm{mm}$ for \citet{wang_immersed_esfem_2022} below it.}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.90\textwidth]{verificationLegend.pdf}\\[0.4em]
+\includegraphics[width=0.68\textwidth]{verification.pdf}
+\caption{Steady tip horizontal displacement of the flexible cantilever in the channel benchmark. The blue dash-dotted curve is the present result; the grey band spans the range $4.7$ to $6.0~\mathrm{mm}$ covered by three of the reference studies \citep{zhang_immersed_2012,long_coupling_esfem_sph_2021,yan_explicit_velocity_iblbm_2023}. The other two reference studies \citep{yang_peridynamics_iblbm_2022,wang_immersed_esfem_2022} report lower values, below the band.}
+\label{fig:beamInTunnel_verification}
+\end{figure}
+
+\noindent
+The present transient reaches a stationary plateau at approximately $t = 1.4~\mathrm{s}$, and the converged tip displacement is $5.73~\mathrm{mm}$, inside the band and therefore also within the range of all five studies. The present result and the reference solutions are not expected to converge to the same value under mesh refinement, because the reference methods resolve the solid and the tractions on its faces while the present formulation replaces them with a drag law on a line. Nor \rev{do the five studies agree, their spread} reflecting the structural discretisation, the smoothing kernel in the immersed coupling, and the treatment of the singular pressure at the sharp upstream corners.
+
+\noindent
+At $t = 0.3~\mathrm{s}$ \rev{(Figure~\ref{fig:beamInTunnel_snapshots})} the tip has swung by roughly half of its final displacement and the streamlines bend smoothly around the cantilever. \rev{A leeward} recirculation cell \rev{and} an accelerated jet above the tip \rev{emerge} between $t = 0.3$ and $0.6~\mathrm{s}$, and by $t = 1.5~\mathrm{s}$ the field is \rev{steady}, the jet reaching $2.9\times 10^{-2}~\mathrm{m\,s^{-1}}$, almost twice the inlet peak velocity.
+
+\begin{figure}[!ht]
+\centering
+\begin{subfigure}[b]{0.90\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,trim={0 270 0 20},clip]{beamInTunnel_snapshot_t0p3.pdf}
+  \caption{$t = 0.3~\mathrm{s}$}
+\end{subfigure}\\[0.6em]
+\begin{subfigure}[b]{0.90\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,trim={0 270 0 20},clip]{beamInTunnel_snapshot_t1p5.pdf}
+  \caption{$t = 1.5~\mathrm{s}$}
+\end{subfigure}
+\caption{Flow field during the early transient and at the steady asymptote. Streamlines are coloured by velocity magnitude (in $\mathrm{m\,s^{-1}}$, common scale) and the deflected cantilever is rendered in red.}
+\label{fig:beamInTunnel_snapshots}
+\end{figure}
+
+\noindent
+As the cantilever deflects, it forces the incoming flow into the narrowing upper portion of the channel, raising the local velocity above the tip and therefore the drag transferred to the beam, until the elastic restoring moment matches it. Those are the same flow features the steady-CFD calibration sees on the equivalent rigid plate, which justifies transferring $C_{dn}$ into the coupled run. The stagnation region and the accelerated jet also explain why the steady tip displacement is sensitive to the upstream sampling distance, which must be taken beyond the stagnation region and short of both the jet and the inlet plane.
+
+\subsection{Numerical sensitivity studies}
+\label{sec:beamtunnel_sensitivity}
+
+\noindent
+Six sensitivity studies establish the converged status of the result. Each perturbs a single parameter around a baseline of $150 \times 38$ fluid cells, $N_b = 20$ beam cells, $\Delta t = 10^{-4}~\mathrm{s}$, $\varepsilon = 6\times10^{-4}~\mathrm{m}$, \revlabel{r5c11}\rev{$\ell_{s} = 3.18~\mathrm{mm}$}, and the baseline solver tolerance set.
+
+\noindent
+\revlabel{r3c13}\rev{Four of the six concern the discretisation and the iterative solution, namely the fluid mesh, the beam mesh, the time step, and the solver tolerances, and are reported in Appendix~\ref{app:beamtunnel_numerics}. Between the three finest fluid meshes the steady tip displacement changes by less than $0.5\%$, between the four beam meshes by $0.3\%$, and across the stable range of time steps by $0.1\%$, and tightening the structural and pressure--velocity tolerances brings it to within $0.1\%$ of its asymptotic value. The two remaining studies concern the coupling operators and are reported here.}
+
+\paragraph{\rev{Regularisation kernel width and upstream sampling distance.}}
+\revlabel{r5c13}\rev{Each setting is varied with the other held at its baseline, so the kernel width is varied at $\ell_{s} = 3.18~\mathrm{mm}$ and the sampling distance at $\varepsilon = 6\times10^{-4}~\mathrm{m}$.} Figure~\ref{fig:beamInTunnel_operator}(a) examines the sensitivity to the Gaussian kernel width of Eq.~\eqref{eq:almGaussian}. Following the dual normalisation of \citet{bral_actuator_2025}, each value is expressed both as a multiple of the base-mesh cell size $\Delta x = 2.67\times10^{-4}~\mathrm{m}$ and of the cross-section side $a$. Because the projection is normalised so that the total force on the fluid is independent of the kernel width (Section~\ref{sec:almProjection}), what is measured is only the indirect effect of the kernel on the surrounding velocity field, which modifies the upstream-sampled velocity.
+
+\noindent
+\revlabel{r3c22c}\rev{The admissible range of the kernel width is bounded below by the smallest width tested and above by the largest for which the kernel has decayed to less than $2\%$ of its peak at the upper boundary, $2~\mathrm{mm}$ above the tip of the undeformed beam. The admissible range of the sampling distance is bounded by requiring the sampling point of every beam cell to lie inside the domain.} Within the admissible range $1.12\,\Delta x \le \varepsilon \le 3.75\,\Delta x$, equivalently $0.75\,a$ to $2.5\,a$, the steady tip displacement varies monotonically from $5.09$ to $6.26~\mathrm{mm}$, a spread of approximately $20\%$ (Table~\ref{tab:beamtunnel_operator_cases}). Smaller $\varepsilon$ concentrates the reaction closer to the centreline, producing a more localised wake and a lower sampled velocity, hence smaller drag and smaller deflection, while larger $\varepsilon$ spreads the reaction into the freestream and raises the sampled velocity. The baseline $\varepsilon = 2.25\,\Delta x = 1.5\,a$ \revlabel{r5c14}\rev{is wider than two cells, which is commonly taken as the smallest width at which the mesh resolves the Gaussian rather than leaving the source localised at the scale of the grid \citep{martinez_tossas_optimal_2017,navarro_diaz_actuator_2023}. Its $3\varepsilon$ support of $1.8~\mathrm{mm}$ also stays clear of the upper boundary, $2~\mathrm{mm}$ above the undeformed tip.} The case at $5.62\,\Delta x$ lies outside this range, because its kernel tail reaches the upper symmetry boundary. The nodal normalisation then redistributes the truncated mass along the whole node support instead of preserving the local profile, so the momentum injected near the beam drops and its displacement of $5.53~\mathrm{mm}$ falls back below the monotonic trend. The increasing relation between $\varepsilon$ and tip displacement holds only while the kernel stays clear of the domain boundaries.
+
+\noindent
+Figure~\ref{fig:beamInTunnel_operator}(b) reports the sensitivity to the \rev{sampling distance $\ell_{s}$}. In an unbounded flow this offset is chosen large enough to sample the undisturbed freestream rather than the stagnation-affected velocity adjacent to the beam, but in a confined channel it must also remain inside the domain and below the upper symmetry plane. Over the admissible range the steady displacement varies monotonically from $4.44~\mathrm{mm}$ at \rev{$\ell_{s} = 0.53~\mathrm{mm}$} to $6.20~\mathrm{mm}$ at $4.77~\mathrm{mm}$, a spread of approximately $31\%$. The smallest offset samples within the beam's stagnation zone and the largest samples the accelerated jet between the deflected beam and the upper boundary. The case \rev{$\ell_{s} = 6.36~\mathrm{mm}$} pushes the sampling point upstream of the inlet for the lower part of the beam and lies outside the admissible range.
+
+\begin{figure}[!ht]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{eps_study_paper.pdf}
+  \caption{kernel width $\varepsilon$}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{sampling_study_paper_revised.pdf}
+  \caption{\rev{sampling distance $\ell_{s}$}}
+\end{subfigure}
+\caption{Sensitivity of the steady tip displacement to the two coupling-operator settings. (a) Gaussian kernel width, each case labelled both in units of the base-mesh cell size $\Delta x = 2.67\times10^{-4}~\mathrm{m}$ and the cross-section side $a$. The case $\varepsilon = 5.62\,\Delta x$, shown in grey, reaches the upper symmetry boundary and lies outside the admissible range. (b) Upstream sampling \rev{distance $\ell_{s}$}. The smallest offset samples inside the stagnation zone, and the offset of $6.36~\mathrm{mm}$, shown in grey, places the sampling point upstream of the inlet for the lower part of the beam. The individual values are listed in Table~\ref{tab:beamtunnel_operator_cases}. Unlike the discretisation studies of Figure~\ref{fig:beamInTunnel_discretisation}, both parameters change the response by tens of percent.}
+\label{fig:beamInTunnel_operator}
+\end{figure}
+
+\begin{table}[!ht]
+\centering
+\small
+\revlabel{r5c15}\caption{Kernel-width and sampling-distance studies. \rev{Each study varies one setting with the other held at its baseline, so the two parts of the table are independent of each other.} Steady tip displacement for each Gaussian regularisation width $\varepsilon$ and for each upstream sampling \rev{distance $\ell_{s}$}, both listed as multiples of the base-mesh cell size $\Delta x = 2.67\times10^{-4}~\mathrm{m}$ and of the cross-section side $a = 4\times10^{-4}~\mathrm{m}$.}
+\label{tab:beamtunnel_operator_cases}
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c c c c l}
+\toprule
+\multicolumn{5}{l}{\revcell\textbf{Kernel width, at $\ell_{s} = 3.18~\mathrm{mm}$}} \\
+$\varepsilon$ (m) & $\varepsilon/\Delta x$ & $\varepsilon/a$ & Tip (mm) & Note \\
+\midrule
+$3.0\times10^{-4}$ & $1.12$ & $0.75$ & $5.09$ & lower bound \\
+$4.0\times10^{-4}$ & $1.50$ & $1.00$ & $5.30$ & \\
+$6.0\times10^{-4}$ & $2.25$ & $1.50$ & $5.73$ & baseline \\
+$1.0\times10^{-3}$ & $3.75$ & $2.50$ & $6.26$ & upper bound \\
+$1.5\times10^{-3}$ & $5.62$ & $3.75$ & $5.53$ & reaches top boundary \\
+\midrule
+\multicolumn{5}{l}{\revcell\textbf{Sampling distance, at $\varepsilon = 6.0\times10^{-4}~\mathrm{m}$}} \\
+\revcell $\ell_{s}$ (mm) & \revcell $\ell_{s}/\Delta x$ & \revcell $\ell_{s}/a$ & Tip (mm) & Note \\
+\midrule
+$0.53$ & \revcell $1.99$ & \revcell $1.33$ & $4.44$ & stagnation zone \\
+$1.59$ & \revcell $5.96$ & \revcell $3.98$ & $5.03$ & \\
+$3.18$ & \revcell $11.9$ & \revcell $7.95$ & $5.73$ & baseline \\
+$3.71$ & \revcell $13.9$ & \revcell $9.28$ & $5.90$ & \\
+$4.77$ & \revcell $17.9$ & \revcell $11.9$ & $6.20$ & upper bound \\
+$6.36$ & \revcell $23.8$ & \revcell $15.9$ & $6.50$ & upstream of inlet \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+The baseline \rev{$\ell_{s} = 3.18~\mathrm{mm}$} lands in the middle of the admissible range and yields, together with the kernel-width baseline, the result closest to the literature range. Both settings therefore act as effective calibration parameters rather than discretisation-only convergence controls, and in this confined channel they calibrate the quasi-steady closure to the local blockage. Only $C_{dn}$ was fixed independently of the reference, whereas the pair \rev{$(\varepsilon, \ell_{s})$} was selected within its admissible plateau with the reference result in view, so the agreement is an assessment against other numerical solutions with two calibrated operator settings rather than a fully blind prediction. The selected pair is carried \emph{unchanged} into the benchmark of Section~\ref{sec:leaflet}\revlabel{r3c6}\rev{, whereas the wave-flume case of Section~\ref{sec:flexveg} uses its own values. Table~\ref{tab:operator_settings} lists the settings of the three cases in dimensionless form. In every case only the drag coefficients are fixed in advance, so none of the comparisons is blind with respect to the operator settings.}
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{\rev{Coupling-operator settings of the three coupled cases in dimensionless form, with $\Delta x$ the streamwise cell size at the member and $d$ the drag reference width. The kernel width follows the same resolution rule in the three cases, between $2.25$ and $2.5$ cells. The sampling distance follows no common rule. It is $5.3$ kernel widths in the two channel cases, where it was selected with the reference of Section~\ref{sec:beamtunnel_verification} in view, and it was set independently in the wave flume.}}
+\label{tab:operator_settings}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l c c c c c c c}
+\toprule
+\revcell Case & \revcell $\Delta x$ (mm) & \revcell $\varepsilon$ (mm) & \revcell $\varepsilon/\Delta x$ & \revcell $\varepsilon/d$ & \revcell $\ell_{s}$ (mm) & \revcell $\ell_{s}/\varepsilon$ & \revcell $\ell_{s}/d$ \\
+\midrule
+\revcell Confined channel (Section~\ref{sec:beamtunnel}) & \revcell $0.267$ & \revcell $0.6$ & \revcell $2.25$ & \revcell $1.5$ & \revcell $3.18$ & \revcell $5.3$ & \revcell $8.0$ \\
+\revcell Leaflet (Section~\ref{sec:leaflet}) & \revcell $0.267$ & \revcell $0.6$ & \revcell $2.25$ & \revcell $2.8$ & \revcell $3.18$ & \revcell $5.3$ & \revcell $15.0$ \\
+\revcell Wave flume (Section~\ref{sec:flexveg}) & \revcell $6.0$ & \revcell $15$ & \revcell $2.5$ & \revcell $1.9$ & \revcell $375$ & \revcell $25$ & \revcell $47$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+The fluid mesh, the beam mesh, the time step, and the solver tolerances have small effects that can be controlled, so the steady tip displacement of $5.73~\mathrm{mm}$ is converged in the discretisation sense. The two coupling-operator settings are the dominant sensitivities of the method in this benchmark. The dependence on the sampling offset is a property of the closure rather than a discretisation error, since the offset selects the velocity that drives the drag law, so it does not diminish under mesh refinement or tighter tolerances. \revlabel{r4c2}\rev{The influence of the kernel likewise comes from its physical width rather than from its resolution on the mesh. In the fluid-mesh study of Appendix~\ref{app:beamtunnel_numerics} the kernel width is held at $6\times10^{-4}~\mathrm{m}$ while the ratio $\varepsilon/\Delta x$ runs from $0.28$ to $4.5$, and the tip displacement changes by $0.5\%$ over the three finest meshes and by $1.3\%$ over all five, whereas changing the width itself at a fixed mesh changes it by $20\%$. These two results suggest that the dependence would remain if the kernel were refined together with the mesh, and that the result would then follow the kernel width along the trend of Table~\ref{tab:beamtunnel_operator_cases}. The behaviour under that joint refinement remains to be established.} A confined channel in which the beam spans most of the cross-section is also the least favourable case for both parameters, because the velocity upstream of the beam varies strongly with position, from the stagnation region near the root to the accelerated jet above the tip. The coupling is therefore \rev{benchmarked} against reference solutions obtained with other methods for steady, viscous-dominated flow in a confined channel, which is a \rev{comparison with other numerical solutions rather than a verification against an exact solution or} a validation against physical measurements.

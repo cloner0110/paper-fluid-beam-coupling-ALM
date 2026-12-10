@@ -1,0 +1,15 @@
+# Jacobsen et al. (2019) Figure 12(a), Mimic 3, l = 0.30 m (dark teal stars):
+# fitted inertia coefficient C_M vs KC. Extracted from the vector PDF (pdftocairo -svg,
+# centroids of the star-marker vertices; axes calibrated on the gridlines, C_M = 0 and 4 at the
+# frame; KC calibration matches Table 3 to <1%), 2026-12-09, with
+# revision/checks/reference_fig12_readout.py.
+# Multiple stars per condition = repeat runs; lowest and highest kept (cm_lo, cm_hi).
+# H110T30 has four stars: 0.28, 1.32, 2.10, 2.26.
+# condition, KC, cm_lo, cm_hi
+H040T10,5.6,1.41,2.13
+H040T20,19.3,0.70,0.73
+H070T15,20.9,1.25,1.35
+H070T25,39.7,1.90,1.97
+H110T20,55.1,1.71,1.93
+H110T30,72.8,0.28,2.26
+H160T35,108.4,1.87,1.97
