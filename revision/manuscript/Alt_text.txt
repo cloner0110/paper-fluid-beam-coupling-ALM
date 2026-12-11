@@ -1,0 +1,139 @@
+Alt text for the revised manuscript
+
+Figure 1
+Two schematics show a cantilever clamped at the left and its centreline divided into one-dimensional cells. Displacement, rotation and the applied load are located at cell centres. Internal forces and moments are located at cell faces.
+
+Figure 2
+A sloping beam centreline crosses a fluid grid. An arrow leads upstream from the actuator point to the cell supplying the sampled velocity. A dashed circle around the actuator point marks the extent of force spreading.
+
+Figure 3
+A sloping actuator segment crosses a fluid grid. A perpendicular connects a selected cell centre to its projection on the segment, where the endpoint forces are interpolated. The shading fades away from the segment as the Gaussian weight decreases.
+
+Figure 4
+A flowchart links the beam solver, actuator-line coupling and fluid solver. The coupling receives beam positions and velocities and upstream fluid velocity, then sends a distributed reaction to the fluid and an equal and opposite line load to the beam.
+
+Table 1
+The channel benchmark gives identical tip displacements to six significant figures on 1, 2, 4 and 10 processor ranks, even as the beam and its sampling points span different numbers of subdomains.
+
+Table 2
+Six rows compare structural models, fluid solvers and coupling methods. The five prior studies use two-dimensional structural models. The present method uses a one-dimensional finite volume beam with distributed actuator-line forcing.
+
+Figure 5
+Side view of a rectangular channel with an upright cantilever fixed to the lower wall near the inlet. Flow enters from the left with a parabolic profile and exits at zero pressure on the right. The lower wall is no-slip and the upper boundary is a symmetry plane.
+
+Table 3
+Fluid and beam inputs for a 40 mm long, 10 mm high channel. The peak inlet velocity is 15 mm/s, and the 8 mm cantilever has a square cross-section 0.4 mm on each side.
+
+Figure 6
+The left panel shows a locally refined mesh around a rigid plate. The right panel shows the normal drag coefficient dropping sharply at first and then levelling off at 26.73 as the steady solver iterates.
+
+Figure 7
+Horizontal tip displacement rises from zero and levels off at 5.73 mm, within the 4.7 to 6.0 mm band from three reference studies. Two other reference values lie below the band.
+
+Figure 8
+Velocity-coloured streamlines pass over the downstream-bent cantilever at 0.3 and 1.5 seconds. The early wake is elongated, while the later view shows a distinct recirculating eddy behind the beam.
+
+Figure 9
+Two sets of tip-displacement histories show that the steady displacement rises with kernel width over the admissible range and rises with upstream sampling distance. Grey curves flag the widest kernel and the longest sampling distance, which cross domain boundaries.
+
+Table 4
+Two one-parameter sweeps share a baseline tip displacement of 5.73 mm. The admissible kernel-width cases span 5.09 to 6.26 mm. The sampling-distance results rise from 4.44 mm near the stagnation zone to 6.50 mm when some samples fall upstream of the inlet.
+
+Table 5
+The Gaussian kernel spans 2.25 to 2.5 streamwise cells in all three cases. The sampling distance is 5.3 kernel widths in both channel cases and 25 kernel widths in the wave flume.
+
+Figure 10
+Side view of the simulated half-channel. A leaflet is fixed at the midpoint of the lower symmetry boundary and extends towards the upper no-slip wall. Sinusoidal flow enters through the left boundary.
+
+Table 6
+Four leaflet cases combine Reynolds numbers of 1 and 10 with forcing periods of 1 and 2 seconds. The calibrated drag coefficient is 332 at Reynolds number 1 and 108 at Reynolds number 10.
+
+Figure 11
+Two meshed drag-calibration setups contrast flow past an isolated square cross-section with flow past a rigid plate extending from the channel symmetry boundary. Shaded bands indicate local mesh refinement.
+
+Figure 12
+Two iteration histories show drag settling to 36.8 for an isolated square cross-section and approximately 108 for the confined rigid plate.
+
+Figure 13
+Squared upstream velocity relative to the inlet reference increases from root to tip. The area below the reference line near the root nearly balances the area above it near the tip, giving a beam average of 1.006.
+
+Figure 14
+Leaflet tip displacement over two forcing periods is plotted for several time steps. The finer-step curves nearly overlap, while the coarser traces show departures around the peaks.
+
+Figure 15
+Six snapshots across half a forcing cycle show pressure-coloured streamlines and the bending leaflet. As flow reverses, the pressure pattern switches sides and the leaflet bends back in the opposite direction.
+
+Figure 16
+Four panels compare phase-aligned simulated and reference tip oscillations. The simulated amplitude is slightly higher in C1 and more clearly higher in C2. It is lower in C3 and C4.
+
+Table 7
+The leaflet simulation leads the reference in all four cases by 55 to 75 degrees. Amplitude errors for C1 through C4 are plus 7%, plus 29%, minus 32% and minus 42%, respectively.
+
+Table 8
+Four wave conditions for the Mimic 3 blade span target wave heights of 4 to 11 cm and periods of 1.5 to 2.5 seconds. The table lists wave and response parameters and the selected drag coefficient for each case.
+
+Figure 17
+Side view of a wave flume with a paddle at the left, a raised test plateau and a fixed blade at the plateau centre. Water depth drops from 0.65 m at the paddle to 0.45 m over the plateau. An inset shows the blade's broad face normal to wave travel.
+
+Table 9
+Primary-case inputs are grouped into wave and flume properties and blade properties. A 4 cm target wave with a 2 second period acts on a 30 cm blade with bending stiffness of 0.006 newton metre squared.
+
+Figure 18
+Perspective view of the long, narrow computational flume and raised bed. A circle locates the stem, and a magnified vertical section shows the locally refined grid around it.
+
+Table 10
+Reducing the upstream sampling distance from 0.375 to 0.08 m reduces the velocity phase lead from 37 to 7 degrees and the tip range from 28.7 to 27.0 mm. The velocity amplitude at the stem stays nearly constant.
+
+Table 11
+Four rows compare simulated target and achieved experimental wave heights, crest and trough elevations, and stem-height-averaged orbital velocities. The wave-height mismatch varies by condition.
+
+Figure 19
+Four panels show surface elevation at the stem over two wave periods, with measured crest and trough levels marked. The two Stokes-wave cases also show theoretical curves that closely follow the simulations.
+
+Figure 20
+Mean-centred displacement histories at four blade heights show motion increasing towards the tip. The simulations reproduce the timing across the stations after alignment at the tip. Increasing drag raises the predicted range towards the measured range.
+
+Figure 21
+The left panel shows that oscillation range rises from root to tip for every drag coefficient and in the measurements. The right panel shows a fan of simulated centrelines about their mean, with measured mean and extreme positions marked at four heights.
+
+Figure 22
+Two heat maps show alternating positive and negative loading over four waves. Distributed horizontal force is strongest towards the upper blade, while integrated internal shear is strongest at the root and fades towards the tip.
+
+Figure 23
+Three horizontal base-force traces repeat over three waves. Larger drag coefficients give larger force swings. The middle coefficient, 4.0, gives extrema close to the experimental band of about plus or minus 26 mN.
+
+Table 12
+For four wave conditions, the table compares simulated and measured tip ranges and gives raw and wave-corrected fractions of the measured response. Quasi-static reconstructions have amplitude ratios of 0.97 to 0.98 relative to the coupled solution.
+
+Figure 24
+Four panels overlay stem shapes across one wave cycle and mark their mean position. All shapes meet at the fixed base and fan out towards the tip. H110T20 has the widest sweep.
+
+Figure 25
+Six centre-plane snapshots follow the stem through a wave cycle at H110T20. The stem sways as the horizontal orbital velocity reverses, with a local velocity deficit near the stem beneath the moving free surface.
+
+Figure 26
+In all four wave conditions, coupled tip-displacement histories nearly overlap the quasi-static reconstructions over three periods, with no phase adjustment.
+
+Table A1
+The free-end vertical displacement increases with tip load. The finite volume beam results closely match the exact elastica values, alongside the experimental and previously computed values.
+
+Figure A1
+The left panel shows close agreement between load–deflection curves as downward tip displacement increases with applied load. The right panel shows the cantilever bending further down and its tip drawing closer to the clamp as the load increases.
+
+Figure B1
+Three panels overlay tip-displacement histories as the fluid mesh, beam mesh and time step are varied separately. Once converged, the curves are nearly indistinguishable in the steady regime.
+
+Table B1
+Tightening the structural Newton tolerance and then allowing more fluid outer iterations reduces the steady tip displacement from 5.92 to 5.75 and then 5.73 mm, while reducing drift.
+
+Table C1
+Across coarse, baseline and fine flume meshes, base-force and tip-displacement ranges change little. The mean water level at the stem shows greater sensitivity, rising from 1.0 mm on the coarse mesh to 9.1 mm on the baseline and 6.8 mm on the fine mesh.
+
+Figure C1
+Horizontal base-force histories on three meshes nearly overlap over three wave periods. The lower panel shows small, oscillating differences from the fine mesh.
+
+Figure C2
+Surface elevation oscillates with similar timing on all three meshes, but the coarse trace sits lower throughout the cycle. The lower panel plots the differences from the fine mesh.
+
+Figure C3
+Crest and trough elevations show a repeating spatial modulation along the flume plateau. The coarse-mesh envelopes lie lower than the baseline and fine envelopes. A vertical line marks the stem.
